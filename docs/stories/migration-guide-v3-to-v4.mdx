@@ -36,9 +36,9 @@ dependency.
 
 <Subheading>1. Event Value Structure Change</Subheading>
 
--   **Affected components:** <code>pd-input</code>, <code>pd-textarea</code>, <code>pd-search</code>, <code>pd-slider</code>
--   **What changed:** These components now emit the value directly instead of wrapping it in an object with a <code>value</code>
-    property. This change makes the API consistent with other components like <code>pd-dropdown</code> and
+- **Affected components:** <code>pd-input</code>, <code>pd-textarea</code>, <code>pd-search</code>, <code>pd-slider</code>
+- **What changed:** These components now emit the value directly instead of wrapping it in an object with a <code>value</code>
+  property. This change makes the API consistent with other components like <code>pd-dropdown</code> and
     <code>pd-combobox</code>.
 
 <Subheading>Migration (Vue)</Subheading>
@@ -76,9 +76,9 @@ behavior across all form components. It's particularly important for Angular's r
 
 <Subheading>2. New selected Property</Subheading>
 
--   **Affected components:** <code>pd-dropdown</code>, <code>pd-combobox</code>
--   **What changed:** A new <code>selected</code> property has been added to support framework-specific value accessors and
-    two-way binding.
+- **Affected components:** <code>pd-dropdown</code>, <code>pd-combobox</code>
+- **What changed:** A new <code>selected</code> property has been added to support framework-specific value accessors and
+  two-way binding.
 
 <Subheading>Usage</Subheading>
 
@@ -115,9 +115,16 @@ behavior across all form components. It's particularly important for Angular's r
 
 <code>selected</code> property is primarily used internally by the framework wrappers for form integration.
 
+<Subheading>3. Removed pd-combobox Event</Subheading>
+
+- **Affected components:** <code>pd-combobox</code>
+- **What changed:** The <code>pd-combobox</code> event has been removed. Use the <code>pd-change</code> event instead.
+  It is emitted on the same user interactions and carries the same payload: the selected <code>ComboboxItem</code>
+  (or <code>null</code> when cleared), or a <code>ComboboxItem[]</code> when <code>multiselect</code> is set.
+
 <br />
 <br />
 <Subheading>Updated Dependencies</Subheading>
 
--   **Stencil:** Updated to 4.31.0
--   **Storybook:** Updated to 9.0.4
+- **Stencil:** Updated to 4.31.0
+- **Storybook:** Updated to 9.0.4
