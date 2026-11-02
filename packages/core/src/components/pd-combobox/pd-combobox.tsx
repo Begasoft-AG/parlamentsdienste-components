@@ -612,7 +612,9 @@ export class Combobox implements ComponentInterface, ComponentWillLoad, Componen
                                 </div>
                             ) : null}
 
-                            {this.selectable && S.selectedHasIcon(this.state) ? (
+                            {this.selectable &&
+                            S.selectedHasIcon(this.state) &&
+                            this.state.inputValue === this.state.selectedItem.label ? (
                                 <div class="pd-combobox-icon left">
                                     <pd-icon
                                         name={this.state.selectedItem.iconName || null}
@@ -672,6 +674,8 @@ export class Combobox implements ComponentInterface, ComponentWillLoad, Componen
                             iconName={comboboxItem.iconName || null}
                             iconSrc={comboboxItem.iconSrc || null}
                             highlight={this.highlight ? this.state.inputValue : ''}
+                            // Keep input focus so onBlur doesn't reset the filtered list before the click lands
+                            onMouseDown={ev => ev.preventDefault()}
                             onClick={ev => this.selectItemByClick(comboboxItem, ev)}
                             class={{
                                 'pd-dropdown-current-navigating-item': i === this.state.currentNavigatedIndex,
