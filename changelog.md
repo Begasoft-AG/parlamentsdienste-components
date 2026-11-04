@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.0.4] - 2026-11-04
+
+### Fixed
+
+- `pd-combobox` now displays a selectable empty option when `items` is empty and `emptyItem` is enabled.
+- `pd-combobox` preserves the current selection when updated items do not specify a selected item and resets out-of-range keyboard navigation.
+- `pd-combobox` keeps input focus when clicking an option, preventing the filtered list from resetting before selection.
+- `pd-combobox` hides the selected item's icon when the input no longer matches its label, preventing icon overlap.
+
+### Changed
+
+- Updated the v3-to-v4 migration guide: replace the removed `pd-combobox` event with `pd-change`. The payload remains the selected item or `null`, or an array in multiselect mode.
+
 ## [4.0.3] - 2026-10-29
 
 ### Added
@@ -732,6 +745,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - pd-input now uses a different design for the readonly mode
 - pd-input label font decreased
 
+[4.0.4]: https://github.com/Begasoft-AG/parlamentsdienste-components/releases/tag/v4.0.4
 [4.0.3]: https://github.com/Begasoft-AG/parlamentsdienste-components/releases/tag/v4.0.3
 [4.0.2]: https://github.com/Begasoft-AG/parlamentsdienste-components/releases/tag/v4.0.2
 [4.0.1]: https://github.com/Begasoft-AG/parlamentsdienste-components/releases/tag/v4.0.1

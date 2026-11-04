@@ -288,7 +288,7 @@ importers:
   packages/angular:
     dependencies:
       '@parlamentsdienste/pdcomponents-core':
-        specifier: 4.0.3
+        specifier: 4.0.4
         version: link:../core
     devDependencies:
       '@angular/common':
@@ -383,7 +383,7 @@ importers:
   packages/react:
     dependencies:
       '@parlamentsdienste/pdcomponents-core':
-        specifier: 4.0.3
+        specifier: 4.0.4
         version: link:../core
       '@stencil/react-output-target':
         specifier: catalog:stencil4
@@ -417,7 +417,7 @@ importers:
   packages/vue:
     dependencies:
       '@parlamentsdienste/pdcomponents-core':
-        specifier: 4.0.3
+        specifier: 4.0.4
         version: link:../core
       '@stencil/vue-output-target':
         specifier: catalog:stencil4

@@ -55,7 +55,7 @@ const meta: Meta<ComoboBoxArgs> = {
 
 export default meta;
 
-const events = ['pd-input', 'pd-change', 'pd-combobox', 'pd-focus', 'pd-blur'];
+const events = ['pd-input', 'pd-change', 'pd-focus', 'pd-blur'];
 addEventlisteners('pd-combobox', events, { eventType: 'PointerEvent' });
 
 ///////////////////////////////////////////////////////////////////////////
