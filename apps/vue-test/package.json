@@ -8,7 +8,7 @@
         "vue": "catalog:vue3"
     },
     "devDependencies": {
-        "@playwright/test": "^1.36.0",
+        "@playwright/test": "^1.64.1",
         "@vitejs/plugin-vue": "catalog:vue3",
         "typescript": "catalog:toolchain",
         "vite": "catalog:vite7",
