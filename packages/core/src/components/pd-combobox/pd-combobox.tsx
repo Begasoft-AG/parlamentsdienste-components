@@ -212,11 +212,16 @@ export class Combobox implements ComponentInterface, ComponentWillLoad, Componen
         this.state.items = this.validateItems(items);
         this.state.filteredItems = this.state.items;
 
-        this.filterItems();
+        if (!this.selectable || !this.state.selectedItem || this.state.inputValue !== this.state.selectedItem.label) {
+            this.filterItems();
+        }
+        if (this.state.currentNavigatedIndex >= this.state.filteredItems.length) {
+            this.state.currentNavigatedIndex = -1;
+        }
 
         if (this.selectable) {
-            const selectedItem = this.state.items.find(item => item.selected) ?? null;
-            this.selectItem(selectedItem, false);
+            const selectedItem = this.state.items.find(item => item.selected);
+            if (selectedItem) this.selectItem(selectedItem, false);
         }
 
         if (this.multiselect) {
@@ -340,7 +345,7 @@ export class Combobox implements ComponentInterface, ComponentWillLoad, Componen
             return [];
         }
 
-        const emptyItem = this.emptyItem && items[0].id !== this.emptyItemData.id ? [this.emptyItemData] : [];
+        const emptyItem = this.emptyItem && items[0]?.id !== this.emptyItemData.id ? [this.emptyItemData] : [];
 
         return [...emptyItem, ...items];
     }

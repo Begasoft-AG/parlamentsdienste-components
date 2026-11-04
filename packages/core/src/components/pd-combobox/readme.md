@@ -17,6 +17,8 @@ const results = [
 ];
 ```
 
+When `emptyItem` is `true`, an empty option is added even if `items` is an empty array.
+
 <br><br>
 
 ### vuejs Sample
