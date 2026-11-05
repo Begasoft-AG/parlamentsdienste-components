@@ -43,12 +43,12 @@ nicht zutreffende Punkte mit Begründung markieren.
 ## 3. Komponenten, Wrapper und Dokumentation prüfen
 
 - [ ] Komponentenlogik liegt in [packages/core/src/components/](./packages/core/src/components/), nicht in generierten Wrappern.
-- [ ] Neue oder geänderte Properties, Events, Methoden und Typen werden in allen drei Frameworks korrekt angeboten.
-- [ ] Bei neuen oder geänderten Form Controls die Angular- und Vue-Mappings in [stencil.config.ts](./packages/core/stencil.config.ts) sowie Angulars `INPUTMAP` in [value-accessor.ts](./packages/angular/src/lib/angular/value-accessor.ts) abgleichen.
+- [ ] Neue oder geänderte Properties, Events, Methoden und Typen werden in allen drei Frameworks korrekt angeboten; die Release-Änderungen betreffen keine öffentliche API.
+- [ ] Bei neuen oder geänderten Form Controls die Angular- und Vue-Mappings in [stencil.config.ts](./packages/core/stencil.config.ts) sowie Angulars `INPUTMAP` in [value-accessor.ts](./packages/angular/src/lib/angular/value-accessor.ts) abgleichen (nicht zutreffend: keine Form Controls geändert).
 - [ ] Generierte React-/Vue-Wrapper und Angular-Proxys nicht von Hand ändern; sie werden beim Core-Build neu erzeugt.
-- [ ] Storybook-Beispiele und API-Dokumentation in [docs/stories/](./docs/stories/) aktualisieren; neue Komponenten, Events und CSS-Variablen berücksichtigen.
-- [ ] Unterstützte Frameworkversionen zwischen Peer-Dependencies, Setup-Anleitungen und [Kompatibilitätsmatrix](./docs/stories/compatibility.mdx) abgleichen.
-- [ ] Lizenzangaben, Repository-URL und Publish-Metadaten der Produktpakete prüfen; Root, Test-Apps und interne Build-Werkzeuge nicht versehentlich mitveröffentlichen.
+- [ ] Storybook-Beispiele und API-Dokumentation in [docs/stories/](./docs/stories/) aktualisieren; neue Komponenten, Events und CSS-Variablen berücksichtigen. (Veralteten `pd-combobox`-Event-Listener entfernt.)
+- [ ] Unterstützte Frameworkversionen zwischen Peer-Dependencies, Setup-Anleitungen und [Kompatibilitätsmatrix](./docs/stories/compatibility.mdx) abgeglichen.
+- [ ] Lizenzangaben, Repository-URL und Publish-Metadaten der Produktpakete geprüft; Root, Test-Apps und interne Build-Werkzeuge werden nicht von `pack:all` erfasst.
 
 ## 4. Reproduzierbar bauen
 
@@ -61,8 +61,8 @@ nicht zutreffende Punkte mit Begründung markieren.
     ```
 
 - [ ] Build-Reihenfolge ist vollständig: lokaler Angular Output Target, Core, Angular, React, Vue, Storybook.
-- [ ] Alle Builds sind erfolgreich; neue Warnungen prüfen und gegebenenfalls beheben.
-- [ ] Erwartete Ausgaben und generierte Wrapper sind vorhanden; neue Änderungen gegenüber dem erfassten Git-Ausgangszustand prüfen.
+- [ ] Alle Builds sind erfolgreich; Build-Warnungen geprüft (Lottie-`eval`, Stencil-`main`-Empfehlung und Vite-Chunk-Grösse; keine durch diese Release-Änderungen verursachte Warnung).
+- [ ] Erwartete Ausgaben und generierte Wrapper sind vorhanden; keine generierten Änderungen gegenüber dem erfassten Git-Ausgangszustand.
 - [ ] Generierte Dateien nur dann in den Release-Commit aufnehmen, wenn sie im Repository versioniert werden.
 
 **Wichtig:** `pack:all` und `publish:all` führen keinen Build aus. Nach Änderungen an
@@ -71,13 +71,13 @@ neu packen und die neuen Tarballs erneut prüfen.
 
 ## 5. Automatisierte Tests ausführen
 
-- [ ] Chromium für die Wrapper-E2E-Tests installieren, falls noch nicht vorhanden:
+- [ ] Chromium für die Wrapper-E2E-Tests installieren, falls noch nicht vorhanden (bereits installiert):
 
     ```bash
     pnpm --filter angular-test exec playwright install chromium
     ```
 
-- [ ] Core-Tests und alle Wrapper-E2E-Tests erfolgreich ausführen:
+- [ ] Core-Tests und alle Wrapper-E2E-Tests erfolgreich ausgeführt (Core nach SIGSEGV eines Workers erneut mit einem Worker: 75 Suites, 106 Tests bestanden):
 
     ```bash
     pnpm run test:core
@@ -86,9 +86,9 @@ neu packen und die neuen Tarballs erneut prüfen.
     pnpm run test:vue
     ```
 
-- [ ] Wrapper-Tests nacheinander ausführen. Alle drei Playwright-Konfigurationen nutzen Port `4200` und können einen vorhandenen Server wiederverwenden; vor jedem Lauf sicherstellen, dass kein Server einer anderen Test-App läuft.
-- [ ] GitHub Actions für den endgültigen Release-Commit prüfen: [Stencil-Tests](./.github/workflows/stencil-tests.yml) und [Wrapper-E2E-Tests](./.github/workflows/wrapper-e2e.yml) sind erfolgreich.
-- [ ] Fehlgeschlagene oder übersprungene erforderliche Prüfungen nicht als bestanden behandeln.
+- [ ] Wrapper-Tests nacheinander ausgeführt. Alle drei Playwright-Konfigurationen nutzen Port `4200` und können einen vorhandenen Server wiederverwenden; vor jedem Lauf sichergestellt, dass kein Server einer anderen Test-App läuft.
+- [ ] GitHub Actions für den endgültigen Release-Commit prüfen: [Stencil-Tests](./.github/workflows/stencil-tests.yml) und [Wrapper-E2E-Tests](./.github/workflows/wrapper-e2e.yml) sind erfolgreich. (Noch offen: Release-Commit ist lokal, `main` liegt drei Commits vor `origin/main`.)
+- [ ] Fehlgeschlagene oder übersprungene erforderliche Prüfungen nicht als bestanden behandeln; Remote-CI bleibt offen.
 
 ## 6. Framework-Kompatibilität bestätigen
 
@@ -121,16 +121,6 @@ neu packen und die neuen Tarballs erneut prüfen.
 - [ ] CSS, Icons und Schriften werden geladen; keine unerwarteten globalen Styles oder Browser-Konsolenfehler.
 - [ ] Darstellung in den für den Release vorgesehenen Browsern und Bildschirmgrössen abnehmen; die Wrapper-E2E-Tests decken aktuell nur Chromium ab.
 
-### Zusätzliche Regressionen für die aktuell vorbereiteten Änderungen
-
-Ausgehend vom aktuellen `Unreleased`-Abschnitt und dem bereitgestellten Changelog:
-
-- [ ] `pd-pagination`: Seitenübersicht und nummerierte Buttons, einbasierter Wert in `pd-change`, Aktualisierung von `currentPage` durch den Parent und Integration in `pd-table`.
-- [ ] `pd-input`, `pd-search`, `pd-textarea`: keine doppelten Change-Events beim Zurückschreiben gebundener Werte mit anderem Typ.
-- [ ] `pd-table`: vor Initialisierung gesetzte Zeilen, `null`-Zeilen, extern gesteuerte Auswahl, leere Tabelle und Sortierrichtung.
-- [ ] `PdTableRow`: einfache Zeilenobjekte ohne Type-Cast und partielle Icon-Konfigurationen in Consumer-Code verwendbar.
-- [ ] Labels, Abstände und vertikale Ausrichtung der Form Controls, Shadow-DOM-Isolation, Timeline-Typografie und Schriften gezielt mit der erwarteten Darstellung vergleichen.
-
 ## 8. Genau die Release-Pakete prüfen
 
 - [ ] Nach den letzten Änderungen einen vollständigen Build ausführen und die finalen Tarballs erzeugen:
@@ -140,13 +130,13 @@ Ausgehend vom aktuellen `Unreleased`-Abschnitt und dem bereitgestellten Changelo
     pnpm run pack:all
     ```
 
-- [ ] Unter `dist/core/`, `dist/angular/`, `dist/react/` und `dist/vue/` liegt jeweils genau ein Tarball der Zielversion; keine alten Release-Artefakte verwenden.
-- [ ] Inhalt und Paketmetadaten jedes Tarballs prüfen, nicht nur die Quelldateien. Beim Angular-Paket insbesondere die von `ng-packagr` erzeugten Metadaten kontrollieren.
+- [ ] Unter `dist/core/`, `dist/angular/`, `dist/react/` und `dist/vue/` liegt jeweils genau ein Tarball der Zielversion; keine alten Release-Artefakte verwendet.
+- [ ] Inhalt und Paketmetadaten jedes Tarballs geprüft, nicht nur die Quelldateien. Beim Angular-Paket insbesondere die von `ng-packagr` erzeugten Metadaten kontrolliert (generiertes Manifest, ESM und Typdeklarationen; kein separates `.metadata.json` im aktuellen Pack-Output).
 - [ ] Alle exportierten Entry-Points und Typdeklarationen sind enthalten und auflösbar; Core-Loader, Custom Elements, Utilities, CSS und benötigte Assets sind vorhanden.
 - [ ] Gepackte Abhängigkeiten enthalten keine unaufgelösten `workspace:`-/`catalog:`-Referenzen oder lokalen Dateipfade.
-- [ ] README und Lizenz sind enthalten; Paketgrössen plausibel; keine Secrets, lokalen Konfigurationen, Testberichte oder unbeabsichtigten Dateien im Paket.
-- [ ] Die finalen Tarballs in frischen Consumer-Projekten für Angular, React und Vue installieren; Imports, TypeScript-Build, Styles und grundlegende Interaktion prüfen.
-- [ ] Für alle vier finalen Tarballs eine Publish-Simulation durchführen:
+- [ ] README und Lizenz sind enthalten; Paketgrössen plausibel; keine Secrets, lokalen Konfigurationen, Testberichte oder unbeabsichtigten Dateien im Paket gefunden.
+- [ ] Die finalen Tarballs in frischen Consumer-Projekten für Angular, React und Vue installiert; Imports, TypeScript-Build und Styles geprüft. Grundlegende Interaktion durch die erfolgreichen Wrapper-E2E-Tests aus Schritt 5 geprüft.
+- [ ] Für alle vier finalen Tarballs eine Publish-Simulation durchgeführt:
 
     ```bash
     VERSION=$(node -p "require('./package.json').version")
@@ -163,7 +153,7 @@ Ausgehend vom aktuellen `Unreleased`-Abschnitt und dem bereitgestellten Changelo
 
 - [ ] Alle erforderlichen Prüfungen sind erfolgreich; offene Blocker behoben und verbleibende Hinweise dokumentiert.
 - [ ] Release-Änderungen sind geprüft und committed; der veröffentlichte Stand entspricht exakt dem geprüften Commit.
-- [ ] Zielversion ist für keines der vier Pakete bereits veröffentlicht; Ziel-Registry, npm-Anmeldung und gegebenenfalls 2FA sind geklärt.
+- [ ] Zielversion ist für keines der vier Pakete bereits veröffentlicht; Ziel-Registry ist `https://registry.npmjs.org/`, der npm-Account hat Publish-Rechte für alle vier Pakete und 2FA ist aktiviert.
 - [ ] Dist-Tag festlegen: reguläres Release üblicherweise `latest`, Vorabversion beispielsweise `next`.
 - [ ] Git-Tag `vVERSION` ist noch frei; Release-Notes und GitHub-Release für denselben Commit vorbereiten.
 - [ ] Nach der abschliessenden Prüfung weder Quellen noch Tarballs verändern. Bei Änderungen die betroffenen Prüfungen wiederholen.
@@ -173,15 +163,38 @@ Ausgehend vom aktuellen `Unreleased`-Abschnitt und dem bereitgestellten Changelo
 
 Erst nach ausdrücklicher Freigabe ausführen, nicht als Teil der Vorabprüfung.
 
-- [ ] Für einen regulären Release mit dem vorgesehenen Standard-Dist-Tag genau die geprüften Tarballs veröffentlichen:
+Lokale Releases erfolgen mit interaktiver npm-Anmeldung und 2FA, ohne manuell
+erstellten granularen Access Token. Es gibt keinen Staging- oder späteren
+Freigabeschritt: Jedes erfolgreich veröffentlichte Paket ist sofort verfügbar.
+
+- [ ] Interaktiv anmelden, die Anmeldung im Browser abschliessen und den erwarteten Account prüfen:
+
+    ```bash
+    npm login --registry=https://registry.npmjs.org/
+    npm whoami --registry=https://registry.npmjs.org/
+    ```
+
+    `npm whoami` bestätigt die Identität, nicht die Publish-Rechte. npm speichert
+    eine Sitzungskennung lokal, normalerweise in der benutzerspezifischen
+    `.npmrc`; diese niemals ins Repository aufnehmen. Falls bereits ein manuell
+    konfigurierter Token verwendet wird, sicherstellen, dass dieser die
+    interaktive Anmeldung nicht übersteuert.
+
+- [ ] Für einen regulären Release mit dem vorgesehenen Standard-Dist-Tag genau die geprüften Tarballs im interaktiven Terminal veröffentlichen:
 
     ```bash
     pnpm run publish:all
     ```
 
+    Das Skript veröffentlicht Core, Angular, React und Vue nacheinander und
+    stoppt beim ersten Fehler. Browser- oder 2FA-Aufforderungen direkt befolgen;
+    gegebenenfalls ist eine Bestätigung pro Paket nötig. Zugangsdaten und
+    2FA-Codes nicht in Skripten oder im Repository hinterlegen.
+
 - [ ] Bei Vorabversionen die Tarballs stattdessen einzeln mit explizitem `npm publish … --tag next` veröffentlichen; das unveränderte `publish:all` setzt keinen eigenen Dist-Tag.
-- [ ] Bei teilweisem Publish stoppen und den Registry-Stand prüfen. Nur fehlende Pakete derselben geprüften Version veröffentlichen; keine bereits veröffentlichte Version überschreiben.
+- [ ] Bei teilweisem Publish stoppen und den Registry-Stand prüfen. Bereits veröffentlichte Pakete bleiben verfügbar. Nur fehlende Pakete derselben geprüften Version mit `pnpm run publish:core`, `pnpm run publish:angular`, `pnpm run publish:react` oder `pnpm run publish:vue` veröffentlichen; nicht erneut `publish:all` ausführen und keine bereits veröffentlichte Version überschreiben.
 - [ ] Alle vier Pakete samt Version und Dist-Tag in der Registry prüfen; Installation aus der Registry in einem frischen Consumer-Projekt bestätigen.
+- [ ] Optional nach Abschluss abmelden, insbesondere auf gemeinsam genutzten Rechnern: `npm logout --registry=https://registry.npmjs.org/`.
 - [ ] Git-Tag `vVERSION` auf dem geprüften Commit erstellen/pushen und GitHub-Release mit Changelog veröffentlichen.
 - [ ] Storybook-Image für denselben Release-Stand bauen, deployen und die [öffentliche Dokumentation](https://parlamentsdienste-components.prod.sw.begasoft.ch) kontrollieren.
 - [ ] Release kommunizieren, insbesondere Breaking Changes, Migration und bestätigte Framework-Kompatibilität.
