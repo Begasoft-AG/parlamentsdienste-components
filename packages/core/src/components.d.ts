@@ -514,11 +514,11 @@ export namespace Components {
          */
         "flip": 'x' | 'y' | 'xy';
         /**
-          * description tag in svg for accessability
+          * Additional description via aria-description, which has limited screen reader support.
          */
         "iconDescription": string;
         /**
-          * title tag in svg for accessability
+          * Accessible name. Without this or an initial aria-label, the icon is decorative and hidden from screen readers.
          */
         "iconTitle": string;
         /**
@@ -2638,11 +2638,11 @@ declare namespace LocalJSX {
          */
         "flip"?: 'x' | 'y' | 'xy';
         /**
-          * description tag in svg for accessability
+          * Additional description via aria-description, which has limited screen reader support.
          */
         "iconDescription"?: string;
         /**
-          * title tag in svg for accessability
+          * Accessible name. Without this or an initial aria-label, the icon is decorative and hidden from screen readers.
          */
         "iconTitle"?: string;
         /**

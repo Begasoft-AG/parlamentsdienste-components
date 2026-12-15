@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Lazy `pd-icon` components, including icons in `pd-combobox`, load after being removed and re-inserted before becoming visible (for example, with Vue keep-alive). Re-renders no longer reload SVGs, stale responses cannot overwrite newer icons, and failed network requests are retried on the next load.
+- `pd-icon` only renders responses with a single `<svg>` root, so HTML fallback pages are no longer inserted.
+- `pd-icon` exposes `iconTitle` and `iconDescription` to assistive technology.
+
+### Changed
+
+- `pd-icon` without `iconTitle` or `aria-label` is decorative and hidden from assistive technology; `role="img"` is only set when it has an accessible name.
+
 ## [4.0.4] - 2026-11-04
 
 ### Fixed

@@ -1,4 +1,4 @@
-import { Component, ComponentInterface, Element, h, Host, Prop, Watch } from '@stencil/core';
+import { Component, ComponentInterface, Element, h, Host, Prop, State, Watch } from '@stencil/core';
 import { getSvgContent, getURL, iconContent } from '../../utils';
 
 @Component({
@@ -9,11 +9,11 @@ import { getSvgContent, getURL, iconContent } from '../../utils';
 })
 export class Icon implements ComponentInterface {
     private io?: IntersectionObserver;
-    private wrapperElement?: HTMLDivElement;
+    private hostLabel?: string;
 
     @Element() element!: HTMLElement;
 
-    private svgContent?: string;
+    @State() private svgContent?: string;
     private isVisible = false;
 
     /**
@@ -54,84 +54,98 @@ export class Icon implements ComponentInterface {
     /** change animation direction */
     @Prop() spinReverse: boolean = false;
 
-    /** title tag in svg for accessability */
+    /** Accessible name. Without this or an initial aria-label, the icon is decorative and hidden from screen readers. */
     @Prop() iconTitle: string;
 
-    /** description tag in svg for accessability*/
+    /** Additional description via aria-description, which has limited screen reader support. */
     @Prop() iconDescription: string;
 
-    // public componentDidLoad() {
-    public componentDidRender() {
-        // purposely do not return the promise here because loading
-        // the svg file should not hold up loading the app
-        // only load the svg if it's visible
-        this.waitUntilVisible(this.element, '50px', () => {
-            this.isVisible = true;
-            this.loadIcon();
-        });
+    public connectedCallback() {
+        this.waitUntilVisible();
+    }
+
+    public componentWillLoad() {
+        this.hostLabel = this.element.getAttribute('aria-label') || undefined;
+    }
+
+    public componentDidLoad() {
+        // Frameworks can set props before customElements.whenDefined activates the watchers.
+        if (this.isVisible) this.loadIcon();
+        else if (!this.lazy) this.lazyChanged();
     }
 
     public disconnectedCallback() {
-        if (this.io) {
-            this.io.disconnect();
-            this.io = undefined;
+        this.stopObserving();
+    }
+
+    @Watch('lazy')
+    protected lazyChanged() {
+        this.stopObserving();
+        this.waitUntilVisible();
+    }
+
+    private stopObserving() {
+        this.io?.disconnect();
+        this.io = undefined;
+    }
+
+    private waitUntilVisible() {
+        if (this.isVisible || this.io) return;
+
+        if (!this.lazy || typeof window === 'undefined' || !window.IntersectionObserver) {
+            this.isVisible = true;
+            this.loadIcon();
+        } else if (this.element.isConnected) {
+            const io = (this.io = new window.IntersectionObserver(
+                entries => {
+                    if (io === this.io && entries.some(entry => entry.isIntersecting)) {
+                        this.stopObserving();
+                        this.isVisible = true;
+                        this.loadIcon();
+                    }
+                },
+                { rootMargin: '50px' },
+            ));
+
+            io.observe(this.element);
         }
     }
 
-    private waitUntilVisible(el: HTMLElement, rootMargin: string, cb: () => void) {
-        if (this.lazy && typeof window !== 'undefined' && (window as any).IntersectionObserver) {
-            const io = (this.io = new (window as any).IntersectionObserver(
-                (entries: IntersectionObserverEntry[]) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            io.disconnect();
-                            this.io = undefined;
-                            cb();
-                        }
-                    });
-                },
-                { rootMargin },
-            ));
-
-            io.observe(el);
-        } else {
-            // browser doesn't support IntersectionObserver
-            // so just fallback to always show it
-            cb();
-        }
+    private getIconUrl() {
+        return this.src || (this.name ? getURL(`./assets/icons/icon_${this.name}.svg`) : undefined);
     }
 
     @Watch('src')
     @Watch('name')
     loadIcon() {
-        if (this.isVisible) {
-            const url = this.src || (this.name ? getURL(`./assets/icons/icon_${this.name}.svg`) : null);
-            if (url) {
-                if (iconContent.has(url)) {
-                    // sync if it's already loaded
-                    this.svgContent = iconContent.get(url);
-                    this.appendSVGContent(this.svgContent, this.wrapperElement);
-                } else {
-                    // async if it hasn't been loaded
-                    getSvgContent(url).then(() => {
-                        this.svgContent = iconContent.get(url);
-                        this.appendSVGContent(this.svgContent, this.wrapperElement);
-                    });
-                }
-            }
+        if (!this.isVisible) return;
+
+        const url = this.getIconUrl();
+        if (!url) {
+            this.svgContent = undefined;
+        } else if (iconContent.has(url)) {
+            this.svgContent = iconContent.get(url);
+        } else {
+            getSvgContent(url).then(() => {
+                if (this.getIconUrl() === url) this.svgContent = iconContent.get(url);
+            });
         }
     }
 
     public render() {
         const flipX = this.flip?.includes('x') ? 'scaleX(-1)' : undefined;
         const flipY = this.flip?.includes('y') ? 'scaleY(-1)' : undefined;
-        const rotate = this.rotate ? `rotate(${this.rotate}deg` : undefined;
+        const rotate = this.rotate ? `rotate(${this.rotate}deg)` : undefined;
 
         const transformStyle = [flipX, flipY, rotate].filter(x => x !== undefined).join(' ');
+        const label = this.iconTitle || this.hostLabel;
 
         return (
             <Host
-                role="img"
+                role={label ? 'img' : undefined}
+                aria-label={label}
+                aria-description={label && this.iconDescription ? this.iconDescription : undefined}
+                aria-hidden={label ? undefined : 'true'}
                 class={{
                     spin: !!this.spin,
                 }}
@@ -141,38 +155,8 @@ export class Icon implements ComponentInterface {
                     animationDuration: this.spin ? `${this.spin}ms` : null,
                     animationName: this.spinReverse ? `spin-reverse` : null,
                 }}>
-                <div class="pd-icon-inner" ref={textarea => (this.wrapperElement = textarea)}></div>
+                <div class="pd-icon-inner" aria-hidden="true" innerHTML={this.svgContent}></div>
             </Host>
         );
-    }
-
-    private appendSVGContent(svgContent: string, appendElement: HTMLElement) {
-        if (appendElement.hasChildNodes()) this.removeAllChildNodes(appendElement);
-
-        const doc = new DOMParser().parseFromString(svgContent, 'image/svg+xml');
-        const svgElement = appendElement.ownerDocument.importNode(doc.documentElement, true);
-
-        // append accessability elements
-        if (this.iconDescription) {
-            const descriptionElement = doc.createElement('desc');
-            descriptionElement.innerHTML = this.iconDescription;
-            svgElement.prepend(descriptionElement);
-        }
-
-        let titleElement = svgElement.getElementsByTagName('title').item(0);
-        if (titleElement && this.iconTitle) titleElement.innerHTML = this.iconTitle;
-        if (!titleElement && this.iconTitle) {
-            titleElement = doc.createElement('title');
-            titleElement.innerHTML = this.iconTitle;
-            svgElement.prepend(titleElement);
-        }
-
-        appendElement.appendChild(svgElement);
-    }
-
-    private removeAllChildNodes(parent) {
-        while (parent.firstChild) {
-            parent.removeChild(parent.firstChild);
-        }
     }
 }
