@@ -44,7 +44,11 @@ export class Toast implements ComponentInterface {
                     </div>
                     <div class="pd-toast-header-right">
                         {this.renderInfo()}
-                        <button class="pd-toast-close-button" onClick={this.pdClosed.emit} data-test="pd-toast-close">
+                        <button
+                            class="pd-toast-close-button"
+                            aria-label="Schliessen"
+                            onClick={this.pdClosed.emit}
+                            data-test="pd-toast-close">
                             <pd-icon class="pd-toast-close" name="close" size={2}></pd-icon>
                         </button>
                     </div>

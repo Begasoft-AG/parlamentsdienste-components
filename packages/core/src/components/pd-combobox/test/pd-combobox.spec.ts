@@ -14,10 +14,10 @@ describe('pd-combobox', () => {
                     <label class="pd-form-field-label" for="pd-combobox-control" data-test="pd-combobox-label">Label</label>
                     <div class="pd-combobox-input-wrapper">
                         <input aria-expanded="false" aria-haspopup="true" class="pd-combobox-input" id="pd-combobox-control" data-test="pd-combobox-input" placeholder="" size="1" value="">
-                        <button class="left pd-combobox-icon" tabindex="-1">
+                        <button aria-label="Suchen" class="left pd-combobox-icon" tabindex="-1">
                             <pd-icon class="pd-combobox-icon-search pd-icon" name="search" size="2.4"></pd-icon>
                         </button>
-                        <button class="pd-combobox-icon right" data-test="pd-combobox-toggle" tabindex="-1">
+                        <button aria-expanded="false" aria-label="Auswahl anzeigen" class="pd-combobox-icon right" data-test="pd-combobox-toggle" tabindex="-1">
                             <pd-icon class="pd-combobox-icon-toggle pd-icon" name="dropdown" rotate="0" size="2.4"></pd-icon>
                         </button>
                     </div>
@@ -38,15 +38,18 @@ describe('pd-combobox', () => {
         const input = page.root.shadowRoot.querySelector('input');
         const toggle = page.root.shadowRoot.querySelector<HTMLButtonElement>('[data-test="pd-combobox-toggle"]');
         const expanded = () => input.getAttribute('aria-expanded');
+        const toggleExpanded = () => toggle.getAttribute('aria-expanded');
 
         // The Stencil mock DOM does not retarget shadow DOM clicks at the host.
         const clickToggle = () => toggle.dispatchEvent(new MouseEvent('click'));
         clickToggle();
         await page.waitForChanges();
         expect(expanded()).toBe('true');
+        expect(toggleExpanded()).toBe('true');
         clickToggle();
         await page.waitForChanges();
         expect(expanded()).toBe('false');
+        expect(toggleExpanded()).toBe('false');
         clickToggle();
         await page.waitForChanges();
         expect(expanded()).toBe('true');

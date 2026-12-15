@@ -69,7 +69,11 @@ export class Modal implements ComponentInterface {
                             <span class="pd-modal-title" data-test="pd-modal-title">
                                 {this.config?.title}
                             </span>
-                            <button class="pd-modal-close" onClick={() => this.closeModal()} data-test="pd-modal-close">
+                            <button
+                                class="pd-modal-close"
+                                aria-label="Schliessen"
+                                onClick={() => this.closeModal()}
+                                data-test="pd-modal-close">
                                 <pd-icon name="close" size={2}></pd-icon>
                             </button>
                         </div>

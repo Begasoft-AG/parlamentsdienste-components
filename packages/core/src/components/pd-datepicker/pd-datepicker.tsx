@@ -308,6 +308,7 @@ export class Datepicker implements ComponentInterface, ComponentDidLoad {
         return (
             <button
                 class="pd-datepicker-icon clear-icon"
+                aria-label="Datum löschen"
                 onClick={() => this.clear()}
                 tabindex="-1"
                 data-test="pd-datepicker-reset">

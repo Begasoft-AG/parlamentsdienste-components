@@ -109,7 +109,10 @@ export class Alert implements ComponentInterface, ComponentDidLoad {
         if (!this.actionText) return;
 
         const TagType = actionHref ? 'a' : 'button';
-        const typeAttrs = TagType === 'button' ? { type: 'button' } : { href: actionHref, target: actionTarget };
+        const typeAttrs =
+            TagType === 'button'
+                ? { type: 'button', 'aria-expanded': this.expandable ? `${this.expanded}` : undefined }
+                : { href: actionHref, target: actionTarget };
 
         return (
             <div>
@@ -128,7 +131,11 @@ export class Alert implements ComponentInterface, ComponentDidLoad {
         if (!this.closable) return;
         return (
             <div>
-                <button class="pd-alert-close-button" onClick={this.pdClosed.emit} data-test="pd-alert-close">
+                <button
+                    class="pd-alert-close-button"
+                    aria-label="Schliessen"
+                    onClick={this.pdClosed.emit}
+                    data-test="pd-alert-close">
                     <pd-icon class="pd-alert-action-cancel" name="close" size={2}></pd-icon>
                 </button>
             </div>
@@ -140,13 +147,13 @@ export class Alert implements ComponentInterface, ComponentDidLoad {
 
         switch (this.color) {
             case 'danger':
-                return <pd-icon class="pd-alert-icon" size={2.5} name="alert_danger"></pd-icon>;
+                return <pd-icon class="pd-alert-icon" size={2.5} name="alert_danger" iconTitle="Kritisch"></pd-icon>;
             case 'info':
-                return <pd-icon class="pd-alert-icon" size={2.5} name="alert_info"></pd-icon>;
+                return <pd-icon class="pd-alert-icon" size={2.5} name="alert_info" iconTitle="Information"></pd-icon>;
             case 'success':
-                return <pd-icon class="pd-alert-icon" size={2.5} name="confirm"></pd-icon>;
+                return <pd-icon class="pd-alert-icon" size={2.5} name="confirm" iconTitle="Erfolgreich"></pd-icon>;
             case 'warning':
-                return <pd-icon class="pd-alert-icon" size={2.5} name="alert_warning"></pd-icon>;
+                return <pd-icon class="pd-alert-icon" size={2.5} name="alert_warning" iconTitle="Warnung"></pd-icon>;
             default:
                 return;
         }

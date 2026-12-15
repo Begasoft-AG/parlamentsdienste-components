@@ -1,5 +1,6 @@
 import { Component, ComponentInterface, h, Host, Prop } from '@stencil/core';
 import { PdStatus } from '../../types';
+import { statusIconTitles } from '../../utils';
 
 /**
  * @slot - ListItem content
@@ -39,15 +40,15 @@ export class ListItem implements ComponentInterface {
     private renderIcon() {
         switch (this.status) {
             case 'success':
-                return <pd-icon name="status_green" size={2.2}></pd-icon>;
+                return <pd-icon name="status_green" size={2.2} iconTitle={statusIconTitles.success}></pd-icon>;
             case 'warning':
-                return <pd-icon name="status_orange" size={2.2}></pd-icon>;
+                return <pd-icon name="status_orange" size={2.2} iconTitle={statusIconTitles.warning}></pd-icon>;
             case 'danger':
-                return <pd-icon name="status_red" size={2.2}></pd-icon>;
+                return <pd-icon name="status_red" size={2.2} iconTitle={statusIconTitles.danger}></pd-icon>;
             case 'info':
-                return <pd-icon name="status_blue" size={2.2}></pd-icon>;
+                return <pd-icon name="status_blue" size={2.2} iconTitle={statusIconTitles.info}></pd-icon>;
             case 'unset':
-                return <pd-icon name="status_undefined" size={2.2}></pd-icon>;
+                return <pd-icon name="status_undefined" size={2.2} iconTitle={statusIconTitles.unset}></pd-icon>;
             default:
                 break;
         }

@@ -15,7 +15,7 @@ describe('pd-toast', () => {
                   <span class="pd-toast-title" data-test="pd-toast-title"></span>
                 </div>
                 <div class="pd-toast-header-right">
-                  <button class="pd-toast-close-button" data-test="pd-toast-close">
+                  <button aria-label="Schliessen" class="pd-toast-close-button" data-test="pd-toast-close">
                     <pd-icon class="pd-toast-close" name="close" size="2"></pd-icon>
                   </button>
                 </div>

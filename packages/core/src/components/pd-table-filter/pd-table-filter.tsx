@@ -86,11 +86,19 @@ export class TableFilter implements ComponentInterface {
                             onKeyDown={ev => this.onSubmit(ev)}
                             data-test="pd-table-filter-input"
                         />
-                        <button class="pd-table-search-button" onClick={this.onConfirm} tabindex="-1">
+                        <button
+                            class="pd-table-search-button"
+                            aria-label="Filter anwenden"
+                            onClick={this.onConfirm}
+                            tabindex="-1">
                             <pd-icon class="pd-table-search-button-icon" name="search" size={2.375}></pd-icon>
                         </button>
                     </div>
-                    <button class="pd-table-filter-clear" onClick={this.onClear} data-test="pd-table-filter-clear">
+                    <button
+                        class="pd-table-filter-clear"
+                        aria-label="Eingabe löschen"
+                        onClick={this.onClear}
+                        data-test="pd-table-filter-clear">
                         <pd-icon class="pd-table-filter-close" size={2.375} name="close"></pd-icon>
                     </button>
                 </div>

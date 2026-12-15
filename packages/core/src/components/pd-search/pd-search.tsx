@@ -292,11 +292,17 @@ export class Search implements ComponentInterface, ComponentWillLoad, ComponentD
                             size={this.size}
                             data-test="pd-search-input"
                         />
-                        <button class="pd-search-clear" onClick={this.reset} tabindex="-1" data-test="pd-search-reset">
+                        <button
+                            class="pd-search-clear"
+                            aria-label="Eingabe löschen"
+                            onClick={this.reset}
+                            tabindex="-1"
+                            data-test="pd-search-reset">
                             <pd-icon class="pd-search-clear-icon" name="cancel" size={2.4}></pd-icon>
                         </button>
                         <button
                             class="pd-search-button"
+                            aria-label="Suchen"
                             onClick={this.search}
                             tabindex="-1"
                             data-test="pd-search-enter">

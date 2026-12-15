@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Icon-only buttons have accessible names (modal, toast, alert, chip, search, combobox, datepicker, table, table-filter, list-item-expandable, panel-header, navbar, menu).
+- Expand/collapse buttons expose `aria-expanded`; `pd-table` exposes the sort state via `aria-sort`.
+- Status icons and `pd-alert` type icons have text alternatives.
 - `pd-table` action buttons can be activated with the keyboard.
 - `pd-table` filter header no longer nests buttons.
 - `pd-navbar` mobile menu toggle is a keyboard-accessible button.
@@ -19,6 +22,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `pd-panel` content wrapper no longer carries `aria-expanded`.
+- `pd-table` header rows use `role="row"` and header cells use `role="columnheader"`.
 - `pd-icon` without `iconTitle` or `aria-label` is decorative and hidden from assistive technology; `role="img"` is only set when it has an accessible name.
 
 ## [4.0.4] - 2026-11-04

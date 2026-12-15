@@ -112,6 +112,7 @@ export class Menu implements ComponentInterface, ComponentDidLoad, ComponentDidU
                         ref={el => (this.buttonElement = el)}
                         class={{ 'pd-menu-button': true, [`pd-menu-${this.size}`]: true }}
                         type="button"
+                        aria-label={!this.label?.trim() ? 'Aktionen' : undefined}
                         aria-haspopup="true"
                         aria-expanded={`${this.isOpen}`}
                         onClick={() => this.toggleOpenState()}

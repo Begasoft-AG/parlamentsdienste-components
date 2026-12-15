@@ -28,6 +28,7 @@ import {
     PdTableStyle,
     SelectedEvent,
 } from '../../types';
+import { statusIconTitles } from '../../utils';
 import {
     btnCellStyle,
     calcFixedFlex,
@@ -403,13 +404,13 @@ export class Table implements ComponentInterface, ComponentWillLoad, ComponentDi
                     onPd-filter-input={ev => this.emitFilterInput(ev)}></pd-table-filter>
                 <div class="pd-table" role="grid" style={{ minWidth: `${this.minWidth}px` }}>
                     <div class="pd-table-fixed" style={fixedStyle}>
-                        <div class={`pd-table-header-row`} role="rowheader" style={headerStyle}>
+                        <div class={`pd-table-header-row`} role="row" style={headerStyle}>
                             {this.renderHeader(true)}
                         </div>
                         <div class="pd-table-body">{this.renderRows(true, this.iconConfig)}</div>
                     </div>
                     <div class="pd-table-horizontal-scroll" style={scrollStyle}>
-                        <div class={`pd-table-header-row ${this.headerStyle}`} role="rowheader" style={headerStyle}>
+                        <div class={`pd-table-header-row ${this.headerStyle}`} role="row" style={headerStyle}>
                             {this.renderHeader(false)}
                         </div>
                         <div class="pd-table-body">{this.renderRows(false, this.iconConfig)}</div>
@@ -434,7 +435,14 @@ export class Table implements ComponentInterface, ComponentWillLoad, ComponentDi
                             [`pd-table-${this.headerStyle}`]: true,
                         }}
                         ref={el => (this.headerRefs[headerCol.columnName] = el as HTMLElement)}
-                        role="cell"
+                        role="columnheader"
+                        aria-sort={
+                            this.state.sortColumn === headerCol.columnName
+                                ? columnSortDir === 'asc'
+                                    ? 'ascending'
+                                    : 'descending'
+                                : undefined
+                        }
                         style={calculateHeaderCellStyle(headerCol)}
                         title={headerCol.label}
                         onClick={() => {
@@ -470,7 +478,7 @@ export class Table implements ComponentInterface, ComponentWillLoad, ComponentDi
                     [`pd-table-${this.headerStyle}`]: true,
                 }}
                 ref={el => (this.headerRefs[btnColumnName] = el as HTMLElement)}
-                role="cell"
+                role="columnheader"
                 style={calculateHeaderCellStyle({
                     width: evaluateBtnColumnWidth(this.iconConfig),
                     minWidth: btnCellStyle.minWidth,
@@ -619,11 +627,13 @@ export class Table implements ComponentInterface, ComponentWillLoad, ComponentDi
                 <div class="pd-table-filter-clear">
                     <button
                         class="pd-table-filter-clear-open"
+                        aria-label="Filter öffnen"
                         onClick={ev => this.openFilter(ev, headerCol.columnName)}>
                         <pd-icon name="filter" size={2}></pd-icon>
                     </button>
                     <button
                         class="pd-table-filter-clear-button"
+                        aria-label="Filter entfernen"
                         onClick={ev => this.clearFilter(ev, headerCol.columnName)}>
                         <pd-icon size={1.2} name="close"></pd-icon>
                     </button>
@@ -631,17 +641,22 @@ export class Table implements ComponentInterface, ComponentWillLoad, ComponentDi
             );
         else
             return (
-                <button class="pd-table-filter" onClick={ev => this.openFilter(ev, headerCol.columnName)}>
+                <button
+                    class="pd-table-filter"
+                    aria-label="Filter öffnen"
+                    onClick={ev => this.openFilter(ev, headerCol.columnName)}>
                     <pd-icon class="pd-table-filter-icon" name="filter" size={2}></pd-icon>
                 </button>
             );
     }
 
-    private renderButton(visible: boolean, icon: string, trigger: EventEmitter, data) {
+    private renderButton(visible: boolean, icon: 'edit' | 'detail' | 'delete', trigger: EventEmitter, data) {
         if (!visible) return;
+        const label = { edit: 'Bearbeiten', detail: 'Details anzeigen', delete: 'Löschen' }[icon];
         return (
             <button
                 class="pd-table-action-btn"
+                aria-label={label}
                 data-test={`pd-table-action-${icon}`}
                 onClick={ev => {
                     ev.stopPropagation();
@@ -662,7 +677,7 @@ export class Table implements ComponentInterface, ComponentWillLoad, ComponentDi
                     [`pd-table-${this.headerStyle}`]: true,
                 }}
                 ref={el => (this.headerRefs[selectAllName] = el as HTMLElement)}
-                role="cell"
+                role="columnheader"
                 style={calculateHeaderCellStyle({
                     width: selectableCellWidth,
                     minWidth: selectableCellWidth,
@@ -693,7 +708,7 @@ export class Table implements ComponentInterface, ComponentWillLoad, ComponentDi
                     [`pd-table-${this.headerStyle}`]: true,
                 }}
                 ref={el => (this.headerRefs[columnName] = el as HTMLElement)}
-                role="cell"
+                role="columnheader"
                 style={calculateHeaderCellStyle({
                     width: selectableCellWidth,
                     minWidth: selectableCellWidth,
@@ -709,13 +724,13 @@ export class Table implements ComponentInterface, ComponentWillLoad, ComponentDi
     private renderIcon(status: PdStatus) {
         switch (status) {
             case 'success':
-                return <pd-icon name="status_green" size={3.6}></pd-icon>;
+                return <pd-icon name="status_green" size={3.6} iconTitle={statusIconTitles.success}></pd-icon>;
             case 'warning':
-                return <pd-icon name="status_orange" size={3.6}></pd-icon>;
+                return <pd-icon name="status_orange" size={3.6} iconTitle={statusIconTitles.warning}></pd-icon>;
             case 'danger':
-                return <pd-icon name="status_red" size={3.6}></pd-icon>;
+                return <pd-icon name="status_red" size={3.6} iconTitle={statusIconTitles.danger}></pd-icon>;
             case 'unset':
-                return <pd-icon name="status_undefined" size={3.6}></pd-icon>;
+                return <pd-icon name="status_undefined" size={3.6} iconTitle={statusIconTitles.unset}></pd-icon>;
             default:
                 break;
         }

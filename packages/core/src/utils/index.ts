@@ -3,3 +3,4 @@ export * from './helpers';
 export * from './icons';
 export * from './path';
 export * from './svg';
+export * from './status-icon-titles';

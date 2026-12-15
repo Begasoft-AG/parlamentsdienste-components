@@ -14,10 +14,10 @@ describe('pd-search', () => {
                 <label class="pd-form-field-label" for="pd-search-control" data-test="pd-search-label">Label</label>
                 <div class="pd-search-input-wrapper">
                   <input class="pd-search-input" id="pd-search-control" data-test="pd-search-input" placeholder="" size="1" value="">
-                  <button class="pd-search-clear" data-test="pd-search-reset" tabindex="-1">
+                  <button aria-label="Eingabe löschen" class="pd-search-clear" data-test="pd-search-reset" tabindex="-1">
                     <pd-icon class="pd-search-clear-icon" name="cancel" size="2.4"></pd-icon>
                   </button>
-                  <button class="pd-search-button" data-test="pd-search-enter" tabindex="-1">
+                  <button aria-label="Suchen" class="pd-search-button" data-test="pd-search-enter" tabindex="-1">
                     <pd-icon class="pd-search-button-icon" name="search" size="2.4"></pd-icon>
                   </button>
                 </div>

@@ -11,7 +11,7 @@ describe('pd-panel', () => {
             <pd-panel>
                 <mock:shadow-root>
                     <slot name="header"></slot>
-                    <div aria-expanded="true" class="pd-panel-content-expanded pd-panel-content-wrapper">      
+                    <div class="pd-panel-content-expanded pd-panel-content-wrapper">
                         <slot></slot>
                         <slot name="footer"></slot>
                     </div>

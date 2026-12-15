@@ -98,8 +98,7 @@ export class Panel implements ComponentInterface, ComponentDidLoad {
                         'pd-panel-content-wrapper': true,
                         'pd-panel-content-collapsed': this.collapsed,
                         'pd-panel-content-expanded': !this.collapsed,
-                    }}
-                    aria-expanded={this.collapsed ? 'false' : 'true'}>
+                    }}>
                     <slot></slot>
                     <slot name="footer"></slot>
                 </div>

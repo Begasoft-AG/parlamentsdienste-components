@@ -12,7 +12,7 @@ import {
 } from '@stencil/core';
 
 import { PdStatus } from '../../types';
-import { collapse, expand } from '../../utils';
+import { collapse, expand, statusIconTitles } from '../../utils';
 
 /**
  * @slot - ListItemExpandable content
@@ -166,6 +166,8 @@ export class ListItemExpandable implements ComponentInterface, ComponentDidLoad 
         return (
             <button
                 class="pd-list-item-expandable-expand"
+                aria-label="Details anzeigen"
+                aria-expanded={this.expandable ? `${!this.collapsed}` : undefined}
                 onClick={() => this.handleExpand()}
                 data-test="pd-list-item-expandable-expand">
                 <pd-icon name="caret" rotate={this.collapsed ? 0 : 180} size={2.2}></pd-icon>
@@ -178,6 +180,7 @@ export class ListItemExpandable implements ComponentInterface, ComponentDidLoad 
         return (
             <button
                 class="pd-list-item-expandable-edit"
+                aria-label="Bearbeiten"
                 onClick={() => this.pdEdit.emit()}
                 data-test="pd-list-item-expandable-edit">
                 <pd-icon name="edit" size={2.2}></pd-icon>
@@ -197,15 +200,15 @@ export class ListItemExpandable implements ComponentInterface, ComponentDidLoad 
     private renderStatusIcon() {
         switch (this.status) {
             case 'success':
-                return <pd-icon name="status_green" size={2.5}></pd-icon>;
+                return <pd-icon name="status_green" size={2.5} iconTitle={statusIconTitles.success}></pd-icon>;
             case 'warning':
-                return <pd-icon name="status_orange" size={2.5}></pd-icon>;
+                return <pd-icon name="status_orange" size={2.5} iconTitle={statusIconTitles.warning}></pd-icon>;
             case 'danger':
-                return <pd-icon name="status_red" size={2.5}></pd-icon>;
+                return <pd-icon name="status_red" size={2.5} iconTitle={statusIconTitles.danger}></pd-icon>;
             case 'info':
-                return <pd-icon name="status_blue" size={2.5}></pd-icon>;
+                return <pd-icon name="status_blue" size={2.5} iconTitle={statusIconTitles.info}></pd-icon>;
             case 'unset':
-                return <pd-icon name="status_undefined" size={2.5}></pd-icon>;
+                return <pd-icon name="status_undefined" size={2.5} iconTitle={statusIconTitles.unset}></pd-icon>;
             default:
                 break;
         }

@@ -82,6 +82,8 @@ export class PanelHeader implements ComponentInterface {
         return (
             <button
                 class="pd-panel-header-collapse"
+                aria-label="Inhalt anzeigen"
+                aria-expanded={`${!this.collapsed}`}
                 onMouseOver={() => this.handleHover(true)}
                 onMouseOut={() => this.handleHover(false)}
                 onClick={e => this.toggle(e)}

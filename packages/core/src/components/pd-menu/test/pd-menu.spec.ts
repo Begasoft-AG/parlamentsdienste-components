@@ -11,7 +11,7 @@ describe('pd-menu', () => {
                     <pd-menu>
                         <mock:shadow-root>
                             <div class="pd-menu">
-                                <button aria-expanded="false" aria-haspopup="true" class="pd-menu-button pd-menu-normal" data-test="pd-menu-button" type="button">
+                                <button aria-expanded="false" aria-haspopup="true" aria-label="Aktionen" class="pd-menu-button pd-menu-normal" data-test="pd-menu-button" type="button">
                                     <pd-icon class="pd-menu-icon" name="menu_actions" size="2"></pd-icon>
                                 </button>
                                 <div>

@@ -598,7 +598,11 @@ export class Combobox implements ComponentInterface, ComponentWillLoad, Componen
                                 tabIndex={this.readonly ? -1 : undefined}
                             />
                             {this.state.inputValue !== this.state.selectedItem?.label ? (
-                                <button class="pd-combobox-icon left" tabindex="-1" onClick={() => this.setFocus()}>
+                                <button
+                                    class="pd-combobox-icon left"
+                                    aria-label="Suchen"
+                                    tabindex="-1"
+                                    onClick={() => this.setFocus()}>
                                     <pd-icon class="pd-icon pd-combobox-icon-search" name="search" size={2.4}></pd-icon>
                                 </button>
                             ) : null}
@@ -631,6 +635,7 @@ export class Combobox implements ComponentInterface, ComponentWillLoad, Componen
                             {this.state.inputValue && !this.disabled && !this.readonly ? (
                                 <button
                                     class="pd-combobox-icon right"
+                                    aria-label="Eingabe löschen"
                                     onClick={() => this.clearValueWithIconClick()}
                                     tabindex="-1"
                                     data-test="pd-combobox-reset">
@@ -640,6 +645,8 @@ export class Combobox implements ComponentInterface, ComponentWillLoad, Componen
                                 <button
                                     data-test="pd-combobox-toggle"
                                     class="pd-combobox-icon right"
+                                    aria-label="Auswahl anzeigen"
+                                    aria-expanded={`${this.state.open}`}
                                     tabindex="-1"
                                     onClick={this.onInputClick}>
                                     <pd-icon

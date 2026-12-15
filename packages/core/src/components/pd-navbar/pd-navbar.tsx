@@ -47,7 +47,7 @@ export class Navbar implements ComponentInterface {
     private renderItems() {
         return (
             <div class="pd-navbar-item">
-                <pd-icon class="pd-navbar-icon" name="parlament" size={3}></pd-icon>
+                <pd-icon class="pd-navbar-icon" name="parlament" size={3} iconTitle="Parlamentsdienste"></pd-icon>
                 <slot></slot>
             </div>
         );
@@ -56,10 +56,14 @@ export class Navbar implements ComponentInterface {
     private renderItemsMobile() {
         return (
             <div class="pd-navbar-item-mobile">
-                <pd-icon class="pd-navbar-icon pd-navbar-logo" name="parlament" size={3}></pd-icon>
+                <pd-icon
+                    class="pd-navbar-icon pd-navbar-logo"
+                    name="parlament"
+                    size={3}
+                    iconTitle="Parlamentsdienste"></pd-icon>
                 <div class="pd-navbar-right">
                     <slot name="mobile"></slot>
-                    <button class="pd-navbar-menu-button" onClick={() => this.pdMenu.emit()}>
+                    <button class="pd-navbar-menu-button" aria-label="Menü" onClick={() => this.pdMenu.emit()}>
                         <pd-icon class="pd-navbar-icon pd-navbar-menu" name="menu" size={3}></pd-icon>
                     </button>
                 </div>

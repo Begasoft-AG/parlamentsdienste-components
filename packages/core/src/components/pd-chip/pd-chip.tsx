@@ -84,6 +84,7 @@ export class Chip implements ComponentInterface {
                         data-test="pd-chip-remove"
                         tabindex={this.disabled || this.readonly ? '-1' : null}
                         class="pd-chip-remove pd-chip-icon pd-chip-icon-right"
+                        aria-label="Entfernen"
                         onClick={e => this.removeClicked(e)}
                     >
                         <pd-icon size={iconSize} name="close_bold"></pd-icon>
