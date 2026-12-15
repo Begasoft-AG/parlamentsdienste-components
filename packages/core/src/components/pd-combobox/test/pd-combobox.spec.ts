@@ -27,4 +27,31 @@ describe('pd-combobox', () => {
             </pd-combobox>
         `);
     });
+
+    it('toggles from the button and closes on an outside click', async () => {
+        const page = await newSpecPage({
+            components: [Combobox],
+            html: `<pd-combobox></pd-combobox>`,
+        });
+        page.doc.querySelector('pd-combobox').items = [{ id: '1', label: 'Anna', value: 'Anna' }];
+        await page.waitForChanges();
+        const input = page.root.shadowRoot.querySelector('input');
+        const toggle = page.root.shadowRoot.querySelector<HTMLButtonElement>('[data-test="pd-combobox-toggle"]');
+        const expanded = () => input.getAttribute('aria-expanded');
+
+        // The Stencil mock DOM does not retarget shadow DOM clicks at the host.
+        const clickToggle = () => toggle.dispatchEvent(new MouseEvent('click'));
+        clickToggle();
+        await page.waitForChanges();
+        expect(expanded()).toBe('true');
+        clickToggle();
+        await page.waitForChanges();
+        expect(expanded()).toBe('false');
+        clickToggle();
+        await page.waitForChanges();
+        expect(expanded()).toBe('true');
+        page.doc.body.click();
+        await page.waitForChanges();
+        expect(expanded()).toBe('false');
+    });
 });

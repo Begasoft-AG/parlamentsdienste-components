@@ -35,21 +35,25 @@ pd-icon {
     justify-content: space-between;
     padding: 0 1.5em;
 
-    .pd-navbar-menu {
-        fill: $cyan-3;
-        cursor: pointer;
+    .pd-navbar-menu-button {
+        @include invisibleButton;
+        display: flex;
 
-        &:hover {
+        &:hover .pd-navbar-menu {
             fill: $white;
         }
 
-        &:focus-visible {
-            fill: $yellow-2;
+        &:focus-visible .pd-navbar-menu {
+            fill: $blue-whale;
         }
 
-        &:active {
+        &:active .pd-navbar-menu {
             fill: $cyan-6;
         }
+    }
+
+    .pd-navbar-menu {
+        fill: $cyan-3;
     }
 
     .pd-navbar-right {

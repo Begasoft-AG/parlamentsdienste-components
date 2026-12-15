@@ -637,9 +637,12 @@ export class Combobox implements ComponentInterface, ComponentWillLoad, Componen
                                     <pd-icon class="pd-icon" name="cancel" size={2.4}></pd-icon>
                                 </button>
                             ) : (
-                                <button data-test="pd-combobox-toggle" class="pd-combobox-icon right" tabindex="-1">
+                                <button
+                                    data-test="pd-combobox-toggle"
+                                    class="pd-combobox-icon right"
+                                    tabindex="-1"
+                                    onClick={this.onInputClick}>
                                     <pd-icon
-                                        onClick={this.onInputClick}
                                         class="pd-icon pd-combobox-icon-toggle"
                                         name="dropdown"
                                         rotate={this.state.open ? 180 : 0}

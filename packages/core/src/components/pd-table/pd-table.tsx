@@ -616,14 +616,18 @@ export class Table implements ComponentInterface, ComponentWillLoad, ComponentDi
 
         if (this.state.filterValues[headerCol.columnName])
             return (
-                <button class="pd-table-filter-clear" onClick={ev => this.openFilter(ev, headerCol.columnName)}>
-                    <pd-icon name="filter" size={2}></pd-icon>
+                <div class="pd-table-filter-clear">
+                    <button
+                        class="pd-table-filter-clear-open"
+                        onClick={ev => this.openFilter(ev, headerCol.columnName)}>
+                        <pd-icon name="filter" size={2}></pd-icon>
+                    </button>
                     <button
                         class="pd-table-filter-clear-button"
                         onClick={ev => this.clearFilter(ev, headerCol.columnName)}>
                         <pd-icon size={1.2} name="close"></pd-icon>
                     </button>
-                </button>
+                </div>
             );
         else
             return (
@@ -636,14 +640,14 @@ export class Table implements ComponentInterface, ComponentWillLoad, ComponentDi
     private renderButton(visible: boolean, icon: string, trigger: EventEmitter, data) {
         if (!visible) return;
         return (
-            <button class="pd-table-action-btn" data-test={`pd-table-action-${icon}`}>
-                <pd-icon
-                    size={2.375}
-                    name={icon}
-                    onClick={ev => {
-                        ev.stopPropagation();
-                        trigger.emit(data);
-                    }}></pd-icon>
+            <button
+                class="pd-table-action-btn"
+                data-test={`pd-table-action-${icon}`}
+                onClick={ev => {
+                    ev.stopPropagation();
+                    trigger.emit(data);
+                }}>
+                <pd-icon size={2.375} name={icon}></pd-icon>
             </button>
         );
     }

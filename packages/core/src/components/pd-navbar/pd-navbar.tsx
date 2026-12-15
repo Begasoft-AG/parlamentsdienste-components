@@ -59,7 +59,9 @@ export class Navbar implements ComponentInterface {
                 <pd-icon class="pd-navbar-icon pd-navbar-logo" name="parlament" size={3}></pd-icon>
                 <div class="pd-navbar-right">
                     <slot name="mobile"></slot>
-                    <pd-icon class="pd-navbar-icon pd-navbar-menu" name="menu" size={3} onClick={() => this.pdMenu.emit()}></pd-icon>
+                    <button class="pd-navbar-menu-button" onClick={() => this.pdMenu.emit()}>
+                        <pd-icon class="pd-navbar-icon pd-navbar-menu" name="menu" size={3}></pd-icon>
+                    </button>
                 </div>
             </div>
         );

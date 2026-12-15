@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `pd-table` action buttons can be activated with the keyboard.
+- `pd-table` filter header no longer nests buttons.
+- `pd-navbar` mobile menu toggle is a keyboard-accessible button.
+- `pd-combobox` toggle reacts to clicks on the whole button.
 - Lazy `pd-icon` components, including icons in `pd-combobox`, load after being removed and re-inserted before becoming visible (for example, with Vue keep-alive). Re-renders no longer reload SVGs, stale responses cannot overwrite newer icons, and failed network requests are retried on the next load.
 - `pd-icon` only renders responses with a single `<svg>` root, so HTML fallback pages are no longer inserted.
 - `pd-icon` exposes `iconTitle` and `iconDescription` to assistive technology.

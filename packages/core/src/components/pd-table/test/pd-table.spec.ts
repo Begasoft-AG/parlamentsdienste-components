@@ -2,6 +2,7 @@ import { newSpecPage, SpecPage } from '@stencil/core/testing';
 import { PdColumn, PdTableRow } from '../../../types';
 import { Checkbox } from '../../pd-checkbox/pd-checkbox';
 import { Pagination } from '../../pd-pagination/pd-pagination';
+import { TableFilter } from '../../pd-table-filter/pd-table-filter';
 import { Table } from '../pd-table';
 
 describe('pd-table', () => {
@@ -38,7 +39,7 @@ describe('pd-table', () => {
 
     // frameworks set props as properties after the element is created
     async function renderWithProps(props: Partial<HTMLPdTableElement>) {
-        page = await newSpecPage({ components: [Table, Checkbox, Pagination], html: '' });
+        page = await newSpecPage({ components: [Table, TableFilter, Checkbox, Pagination], html: '' });
         const el = page.doc.createElement('pd-table');
         Object.assign(el, props);
         page.body.appendChild(el);
@@ -52,6 +53,55 @@ describe('pd-table', () => {
     it('renders initial rows set as properties', async () => {
         const el = await renderWithProps({ columns, rows });
         expect(el.shadowRoot.querySelectorAll('.pd-table-horizontal-scroll .pd-table-row').length).toBe(2);
+    });
+
+    it.each([
+        ['edit', 'pd-edit'],
+        ['detail', 'pd-view'],
+        ['delete', 'pd-delete'],
+    ])('emits %s when its action button is clicked', async (icon, eventName) => {
+        const el = await renderWithProps({
+            columns,
+            rows,
+            showActionColumn: true,
+            iconConfig: { edit: true, view: true, delete: true },
+        });
+        const listener = jest.fn();
+        const parentClick = jest.fn();
+        el.addEventListener(eventName, listener);
+        el.addEventListener('click', parentClick);
+        const button = el.shadowRoot.querySelector<HTMLButtonElement>(`[data-test="pd-table-action-${icon}"]`);
+
+        button.click();
+        expect(listener).toHaveBeenCalledTimes(1);
+        expect(listener.mock.calls[0][0].detail.name).toBe('Anna');
+        expect(parentClick).not.toHaveBeenCalled();
+    });
+
+    it('opens and clears an active filter with sibling buttons without sorting', async () => {
+        const el = await renderWithProps({ columns: [{ ...columns[0], filter: true, sortable: true }], rows });
+        const changes = jest.fn();
+        const sorts = jest.fn();
+        el.addEventListener('pd-filter-change', changes);
+        el.addEventListener('pd-sort', sorts);
+        el.shadowRoot.querySelector<HTMLButtonElement>('.pd-table-filter').click();
+        el.shadowRoot.querySelector('pd-table-filter').dispatchEvent(new CustomEvent('pd-confirm', { detail: 'Anna' }));
+        await page.waitForChanges();
+
+        const wrapper = el.shadowRoot.querySelector('.pd-table-filter-clear');
+        const open = wrapper.querySelector<HTMLButtonElement>('.pd-table-filter-clear-open');
+        const clear = wrapper.querySelector<HTMLButtonElement>('.pd-table-filter-clear-button');
+        expect(open.parentElement).toBe(clear.parentElement);
+        expect(open.querySelector('button')).toBeNull();
+        open.click();
+        await page.waitForChanges();
+        expect(el.shadowRoot.querySelector('pd-table-filter').classList.contains('pd-table-filter-hidden')).toBe(false);
+        clear.click();
+        await page.waitForChanges();
+        expect(changes).toHaveBeenCalledTimes(2);
+        expect(changes.mock.calls[1][0].detail).toEqual({});
+        expect(sorts).not.toHaveBeenCalled();
+        expect(el.shadowRoot.querySelector('.pd-table-filter-clear')).toBeNull();
     });
 
     it('keeps selectedStatus indeterminate on load with externalRowHandling', async () => {
