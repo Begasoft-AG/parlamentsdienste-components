@@ -7,60 +7,59 @@
 
 /* eslint-disable */
 
-import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
-import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-
-import { type ComboboxItem, type DropdownItem, type InputChangeEventDetail, type PdAlertCustomEvent, type PdBackdropCustomEvent, type PdCheckboxCustomEvent, type PdChipCustomEvent, type PdComboboxCustomEvent, type PdDatepickerCustomEvent, type PdDropdownCustomEvent, type PdInputCustomEvent, type PdListItemExpandableCustomEvent, type PdModalCustomEvent, type PdNavbarCustomEvent, type PdPaginationCustomEvent, type PdPanelCustomEvent, type PdPanelHeaderCustomEvent, type PdRadioGroupCustomEvent, type PdSearchCustomEvent, type PdSliderCustomEvent, type PdSortCustomEvent, type PdTableCustomEvent, type PdTableFilterCustomEvent, type PdTabsCustomEvent, type PdTextareaCustomEvent, type PdToastCustomEvent, type SelectedEvent, type SortDropdownItem, type TabValue } from "@parlamentsdienste/pdcomponents-core";
-import type { Components } from "@parlamentsdienste/pdcomponents-core/components";
-import { PdAlert as PdAlertElement, defineCustomElement as definePdAlert } from "@parlamentsdienste/pdcomponents-core/components/pd-alert.js";
-import { PdAnimation as PdAnimationElement, defineCustomElement as definePdAnimation } from "@parlamentsdienste/pdcomponents-core/components/pd-animation.js";
-import { PdBackdrop as PdBackdropElement, defineCustomElement as definePdBackdrop } from "@parlamentsdienste/pdcomponents-core/components/pd-backdrop.js";
-import { PdButtonGroup as PdButtonGroupElement, defineCustomElement as definePdButtonGroup } from "@parlamentsdienste/pdcomponents-core/components/pd-button-group.js";
-import { PdButton as PdButtonElement, defineCustomElement as definePdButton } from "@parlamentsdienste/pdcomponents-core/components/pd-button.js";
-import { PdCheckbox as PdCheckboxElement, defineCustomElement as definePdCheckbox } from "@parlamentsdienste/pdcomponents-core/components/pd-checkbox.js";
-import { PdChip as PdChipElement, defineCustomElement as definePdChip } from "@parlamentsdienste/pdcomponents-core/components/pd-chip.js";
-import { PdCombobox as PdComboboxElement, defineCustomElement as definePdCombobox } from "@parlamentsdienste/pdcomponents-core/components/pd-combobox.js";
-import { PdDatepicker as PdDatepickerElement, defineCustomElement as definePdDatepicker } from "@parlamentsdienste/pdcomponents-core/components/pd-datepicker.js";
-import { PdDropdownItem as PdDropdownItemElement, defineCustomElement as definePdDropdownItem } from "@parlamentsdienste/pdcomponents-core/components/pd-dropdown-item.js";
-import { PdDropdown as PdDropdownElement, defineCustomElement as definePdDropdown } from "@parlamentsdienste/pdcomponents-core/components/pd-dropdown.js";
-import { PdIcon as PdIconElement, defineCustomElement as definePdIcon } from "@parlamentsdienste/pdcomponents-core/components/pd-icon.js";
-import { PdInput as PdInputElement, defineCustomElement as definePdInput } from "@parlamentsdienste/pdcomponents-core/components/pd-input.js";
-import { PdLabel as PdLabelElement, defineCustomElement as definePdLabel } from "@parlamentsdienste/pdcomponents-core/components/pd-label.js";
-import { PdListItemExpandable as PdListItemExpandableElement, defineCustomElement as definePdListItemExpandable } from "@parlamentsdienste/pdcomponents-core/components/pd-list-item-expandable.js";
-import { PdListItem as PdListItemElement, defineCustomElement as definePdListItem } from "@parlamentsdienste/pdcomponents-core/components/pd-list-item.js";
-import { PdList as PdListElement, defineCustomElement as definePdList } from "@parlamentsdienste/pdcomponents-core/components/pd-list.js";
-import { PdMenuItem as PdMenuItemElement, defineCustomElement as definePdMenuItem } from "@parlamentsdienste/pdcomponents-core/components/pd-menu-item.js";
-import { PdMenu as PdMenuElement, defineCustomElement as definePdMenu } from "@parlamentsdienste/pdcomponents-core/components/pd-menu.js";
-import { PdModal as PdModalElement, defineCustomElement as definePdModal } from "@parlamentsdienste/pdcomponents-core/components/pd-modal.js";
-import { PdNavbarItem as PdNavbarItemElement, defineCustomElement as definePdNavbarItem } from "@parlamentsdienste/pdcomponents-core/components/pd-navbar-item.js";
-import { PdNavbar as PdNavbarElement, defineCustomElement as definePdNavbar } from "@parlamentsdienste/pdcomponents-core/components/pd-navbar.js";
-import { PdPagination as PdPaginationElement, defineCustomElement as definePdPagination } from "@parlamentsdienste/pdcomponents-core/components/pd-pagination.js";
-import { PdPanelContent as PdPanelContentElement, defineCustomElement as definePdPanelContent } from "@parlamentsdienste/pdcomponents-core/components/pd-panel-content.js";
-import { PdPanelFooter as PdPanelFooterElement, defineCustomElement as definePdPanelFooter } from "@parlamentsdienste/pdcomponents-core/components/pd-panel-footer.js";
-import { PdPanelHeader as PdPanelHeaderElement, defineCustomElement as definePdPanelHeader } from "@parlamentsdienste/pdcomponents-core/components/pd-panel-header.js";
-import { PdPanel as PdPanelElement, defineCustomElement as definePdPanel } from "@parlamentsdienste/pdcomponents-core/components/pd-panel.js";
-import { PdProgressBar as PdProgressBarElement, defineCustomElement as definePdProgressBar } from "@parlamentsdienste/pdcomponents-core/components/pd-progress-bar.js";
-import { PdRadioGroup as PdRadioGroupElement, defineCustomElement as definePdRadioGroup } from "@parlamentsdienste/pdcomponents-core/components/pd-radio-group.js";
-import { PdRadio as PdRadioElement, defineCustomElement as definePdRadio } from "@parlamentsdienste/pdcomponents-core/components/pd-radio.js";
-import { PdSearch as PdSearchElement, defineCustomElement as definePdSearch } from "@parlamentsdienste/pdcomponents-core/components/pd-search.js";
-import { PdSidebarItem as PdSidebarItemElement, defineCustomElement as definePdSidebarItem } from "@parlamentsdienste/pdcomponents-core/components/pd-sidebar-item.js";
-import { PdSidebar as PdSidebarElement, defineCustomElement as definePdSidebar } from "@parlamentsdienste/pdcomponents-core/components/pd-sidebar.js";
-import { PdSkeleton as PdSkeletonElement, defineCustomElement as definePdSkeleton } from "@parlamentsdienste/pdcomponents-core/components/pd-skeleton.js";
-import { PdSlider as PdSliderElement, defineCustomElement as definePdSlider } from "@parlamentsdienste/pdcomponents-core/components/pd-slider.js";
-import { PdSort as PdSortElement, defineCustomElement as definePdSort } from "@parlamentsdienste/pdcomponents-core/components/pd-sort.js";
-import { PdTableFilter as PdTableFilterElement, defineCustomElement as definePdTableFilter } from "@parlamentsdienste/pdcomponents-core/components/pd-table-filter.js";
-import { PdTable as PdTableElement, defineCustomElement as definePdTable } from "@parlamentsdienste/pdcomponents-core/components/pd-table.js";
-import { PdTabs as PdTabsElement, defineCustomElement as definePdTabs } from "@parlamentsdienste/pdcomponents-core/components/pd-tabs.js";
-import { PdTextarea as PdTextareaElement, defineCustomElement as definePdTextarea } from "@parlamentsdienste/pdcomponents-core/components/pd-textarea.js";
-import { PdTimelineDate as PdTimelineDateElement, defineCustomElement as definePdTimelineDate } from "@parlamentsdienste/pdcomponents-core/components/pd-timeline-date.js";
-import { PdTimeline as PdTimelineElement, defineCustomElement as definePdTimeline } from "@parlamentsdienste/pdcomponents-core/components/pd-timeline.js";
-import { PdToast as PdToastElement, defineCustomElement as definePdToast } from "@parlamentsdienste/pdcomponents-core/components/pd-toast.js";
+import { createComponent } from '@stencil/react-output-target/runtime';
+import type { Components } from '@parlamentsdienste/pdcomponents-core/components';
+import { PdAlert as PdAlertElement, defineCustomElement as definePdAlert } from '@parlamentsdienste/pdcomponents-core/components/pd-alert.js';
+import { PdAnimation as PdAnimationElement, defineCustomElement as definePdAnimation } from '@parlamentsdienste/pdcomponents-core/components/pd-animation.js';
+import { PdBackdrop as PdBackdropElement, defineCustomElement as definePdBackdrop } from '@parlamentsdienste/pdcomponents-core/components/pd-backdrop.js';
+import { PdButton as PdButtonElement, defineCustomElement as definePdButton } from '@parlamentsdienste/pdcomponents-core/components/pd-button.js';
+import { PdButtonGroup as PdButtonGroupElement, defineCustomElement as definePdButtonGroup } from '@parlamentsdienste/pdcomponents-core/components/pd-button-group.js';
+import { PdCheckbox as PdCheckboxElement, defineCustomElement as definePdCheckbox } from '@parlamentsdienste/pdcomponents-core/components/pd-checkbox.js';
+import { PdChip as PdChipElement, defineCustomElement as definePdChip } from '@parlamentsdienste/pdcomponents-core/components/pd-chip.js';
+import { PdCombobox as PdComboboxElement, defineCustomElement as definePdCombobox } from '@parlamentsdienste/pdcomponents-core/components/pd-combobox.js';
+import { PdDatepicker as PdDatepickerElement, defineCustomElement as definePdDatepicker } from '@parlamentsdienste/pdcomponents-core/components/pd-datepicker.js';
+import { PdDropdown as PdDropdownElement, defineCustomElement as definePdDropdown } from '@parlamentsdienste/pdcomponents-core/components/pd-dropdown.js';
+import { PdDropdownItem as PdDropdownItemElement, defineCustomElement as definePdDropdownItem } from '@parlamentsdienste/pdcomponents-core/components/pd-dropdown-item.js';
+import { PdIcon as PdIconElement, defineCustomElement as definePdIcon } from '@parlamentsdienste/pdcomponents-core/components/pd-icon.js';
+import { PdInput as PdInputElement, defineCustomElement as definePdInput } from '@parlamentsdienste/pdcomponents-core/components/pd-input.js';
+import { PdLabel as PdLabelElement, defineCustomElement as definePdLabel } from '@parlamentsdienste/pdcomponents-core/components/pd-label.js';
+import { PdList as PdListElement, defineCustomElement as definePdList } from '@parlamentsdienste/pdcomponents-core/components/pd-list.js';
+import { PdListItem as PdListItemElement, defineCustomElement as definePdListItem } from '@parlamentsdienste/pdcomponents-core/components/pd-list-item.js';
+import { PdListItemExpandable as PdListItemExpandableElement, defineCustomElement as definePdListItemExpandable } from '@parlamentsdienste/pdcomponents-core/components/pd-list-item-expandable.js';
+import { PdMenu as PdMenuElement, defineCustomElement as definePdMenu } from '@parlamentsdienste/pdcomponents-core/components/pd-menu.js';
+import { PdMenuItem as PdMenuItemElement, defineCustomElement as definePdMenuItem } from '@parlamentsdienste/pdcomponents-core/components/pd-menu-item.js';
+import { PdModal as PdModalElement, defineCustomElement as definePdModal } from '@parlamentsdienste/pdcomponents-core/components/pd-modal.js';
+import { PdNavbar as PdNavbarElement, defineCustomElement as definePdNavbar } from '@parlamentsdienste/pdcomponents-core/components/pd-navbar.js';
+import { PdNavbarItem as PdNavbarItemElement, defineCustomElement as definePdNavbarItem } from '@parlamentsdienste/pdcomponents-core/components/pd-navbar-item.js';
+import { PdPagination as PdPaginationElement, defineCustomElement as definePdPagination } from '@parlamentsdienste/pdcomponents-core/components/pd-pagination.js';
+import { PdPanel as PdPanelElement, defineCustomElement as definePdPanel } from '@parlamentsdienste/pdcomponents-core/components/pd-panel.js';
+import { PdPanelContent as PdPanelContentElement, defineCustomElement as definePdPanelContent } from '@parlamentsdienste/pdcomponents-core/components/pd-panel-content.js';
+import { PdPanelFooter as PdPanelFooterElement, defineCustomElement as definePdPanelFooter } from '@parlamentsdienste/pdcomponents-core/components/pd-panel-footer.js';
+import { PdPanelHeader as PdPanelHeaderElement, defineCustomElement as definePdPanelHeader } from '@parlamentsdienste/pdcomponents-core/components/pd-panel-header.js';
+import { PdProgressBar as PdProgressBarElement, defineCustomElement as definePdProgressBar } from '@parlamentsdienste/pdcomponents-core/components/pd-progress-bar.js';
+import { PdRadio as PdRadioElement, defineCustomElement as definePdRadio } from '@parlamentsdienste/pdcomponents-core/components/pd-radio.js';
+import { PdRadioGroup as PdRadioGroupElement, defineCustomElement as definePdRadioGroup } from '@parlamentsdienste/pdcomponents-core/components/pd-radio-group.js';
+import { PdSearch as PdSearchElement, defineCustomElement as definePdSearch } from '@parlamentsdienste/pdcomponents-core/components/pd-search.js';
+import { PdSidebar as PdSidebarElement, defineCustomElement as definePdSidebar } from '@parlamentsdienste/pdcomponents-core/components/pd-sidebar.js';
+import { PdSidebarItem as PdSidebarItemElement, defineCustomElement as definePdSidebarItem } from '@parlamentsdienste/pdcomponents-core/components/pd-sidebar-item.js';
+import { PdSkeleton as PdSkeletonElement, defineCustomElement as definePdSkeleton } from '@parlamentsdienste/pdcomponents-core/components/pd-skeleton.js';
+import { PdSlider as PdSliderElement, defineCustomElement as definePdSlider } from '@parlamentsdienste/pdcomponents-core/components/pd-slider.js';
+import { PdSort as PdSortElement, defineCustomElement as definePdSort } from '@parlamentsdienste/pdcomponents-core/components/pd-sort.js';
+import { PdTable as PdTableElement, defineCustomElement as definePdTable } from '@parlamentsdienste/pdcomponents-core/components/pd-table.js';
+import { PdTableFilter as PdTableFilterElement, defineCustomElement as definePdTableFilter } from '@parlamentsdienste/pdcomponents-core/components/pd-table-filter.js';
+import { PdTabs as PdTabsElement, defineCustomElement as definePdTabs } from '@parlamentsdienste/pdcomponents-core/components/pd-tabs.js';
+import { PdTextarea as PdTextareaElement, defineCustomElement as definePdTextarea } from '@parlamentsdienste/pdcomponents-core/components/pd-textarea.js';
+import { PdTimeline as PdTimelineElement, defineCustomElement as definePdTimeline } from '@parlamentsdienste/pdcomponents-core/components/pd-timeline.js';
+import { PdTimelineDate as PdTimelineDateElement, defineCustomElement as definePdTimelineDate } from '@parlamentsdienste/pdcomponents-core/components/pd-timeline-date.js';
+import { PdToast as PdToastElement, defineCustomElement as definePdToast } from '@parlamentsdienste/pdcomponents-core/components/pd-toast.js';
+import type { PdAlertCustomEvent, PdBackdropCustomEvent, PdCheckboxCustomEvent, PdChipCustomEvent, InputChangeEventDetail, ComboboxItem, PdComboboxCustomEvent, PdDatepickerCustomEvent, DropdownItem, PdDropdownCustomEvent, PdInputCustomEvent, PdListItemExpandableCustomEvent, PdModalCustomEvent, PdNavbarCustomEvent, PdPaginationCustomEvent, PdPanelCustomEvent, PdPanelHeaderCustomEvent, PdRadioGroupCustomEvent, PdSearchCustomEvent, PdSliderCustomEvent, SortDropdownItem, PdSortCustomEvent, SelectedEvent, PdTableCustomEvent, PdTableFilterCustomEvent, TabValue, PdTabsCustomEvent, PdTextareaCustomEvent, PdToastCustomEvent } from '@parlamentsdienste/pdcomponents-core';
+import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';
 
 export type PdAlertEvents = {
-    onPdClosed: EventName<PdAlertCustomEvent<MouseEvent>>,
-    onPdAction: EventName<PdAlertCustomEvent<void>>,
-    onPdCollapsed: EventName<PdAlertCustomEvent<boolean>>
+  onPdClosed: EventName<PdAlertCustomEvent<MouseEvent>>,
+  onPdAction: EventName<PdAlertCustomEvent<void>>,
+  onPdCollapsed: EventName<PdAlertCustomEvent<boolean>>
 };
 
 export const PdAlert: StencilReactComponent<PdAlertElement, PdAlertEvents, Components.PdAlert> = /*@__PURE__*/ createComponent<PdAlertElement, PdAlertEvents, Components.PdAlert>({
@@ -69,11 +68,11 @@ export const PdAlert: StencilReactComponent<PdAlertElement, PdAlertEvents, Compo
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
-        onPdClosed: 'pd-closed',
-        onPdAction: 'pd-action',
-        onPdCollapsed: 'pd-collapsed'
+      onPdClosed: 'pd-closed',
+      onPdAction: 'pd-action',
+      onPdCollapsed: 'pd-collapsed'
     } as PdAlertEvents,
-    defineCustomElement: definePdAlert
+    defineCustomElement: definePdAlert,
 });
 
 export type PdAnimationEvents = NonNullable<unknown>;
@@ -84,18 +83,22 @@ export const PdAnimation: StencilReactComponent<PdAnimationElement, PdAnimationE
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as PdAnimationEvents,
-    defineCustomElement: definePdAnimation
+    defineCustomElement: definePdAnimation,
 });
 
-export type PdBackdropEvents = { onPdTap: EventName<PdBackdropCustomEvent<void>> };
+export type PdBackdropEvents = {
+  onPdTap: EventName<PdBackdropCustomEvent<void>>
+};
 
 export const PdBackdrop: StencilReactComponent<PdBackdropElement, PdBackdropEvents, Components.PdBackdrop> = /*@__PURE__*/ createComponent<PdBackdropElement, PdBackdropEvents, Components.PdBackdrop>({
     tagName: 'pd-backdrop',
     elementClass: PdBackdropElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onPdTap: 'pd-tap' } as PdBackdropEvents,
-    defineCustomElement: definePdBackdrop
+    events: {
+      onPdTap: 'pd-tap'
+    } as PdBackdropEvents,
+    defineCustomElement: definePdBackdrop,
 });
 
 export type PdButtonEvents = NonNullable<unknown>;
@@ -106,7 +109,7 @@ export const PdButton: StencilReactComponent<PdButtonElement, PdButtonEvents, Co
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as PdButtonEvents,
-    defineCustomElement: definePdButton
+    defineCustomElement: definePdButton,
 });
 
 export type PdButtonGroupEvents = NonNullable<unknown>;
@@ -117,23 +120,27 @@ export const PdButtonGroup: StencilReactComponent<PdButtonGroupElement, PdButton
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as PdButtonGroupEvents,
-    defineCustomElement: definePdButtonGroup
+    defineCustomElement: definePdButtonGroup,
 });
 
-export type PdCheckboxEvents = { onPdChecked: EventName<PdCheckboxCustomEvent<boolean>> };
+export type PdCheckboxEvents = {
+  onPdChecked: EventName<PdCheckboxCustomEvent<boolean>>
+};
 
 export const PdCheckbox: StencilReactComponent<PdCheckboxElement, PdCheckboxEvents, Components.PdCheckbox> = /*@__PURE__*/ createComponent<PdCheckboxElement, PdCheckboxEvents, Components.PdCheckbox>({
     tagName: 'pd-checkbox',
     elementClass: PdCheckboxElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onPdChecked: 'pd-checked' } as PdCheckboxEvents,
-    defineCustomElement: definePdCheckbox
+    events: {
+      onPdChecked: 'pd-checked'
+    } as PdCheckboxEvents,
+    defineCustomElement: definePdCheckbox,
 });
 
 export type PdChipEvents = {
-    onPdRemoveChip: EventName<PdChipCustomEvent<any>>,
-    onPdCheckChip: EventName<PdChipCustomEvent<any>>
+  onPdRemoveChip: EventName<PdChipCustomEvent<any>>,
+  onPdCheckChip: EventName<PdChipCustomEvent<any>>
 };
 
 export const PdChip: StencilReactComponent<PdChipElement, PdChipEvents, Components.PdChip> = /*@__PURE__*/ createComponent<PdChipElement, PdChipEvents, Components.PdChip>({
@@ -142,17 +149,17 @@ export const PdChip: StencilReactComponent<PdChipElement, PdChipEvents, Componen
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
-        onPdRemoveChip: 'pd-remove-chip',
-        onPdCheckChip: 'pd-check-chip'
+      onPdRemoveChip: 'pd-remove-chip',
+      onPdCheckChip: 'pd-check-chip'
     } as PdChipEvents,
-    defineCustomElement: definePdChip
+    defineCustomElement: definePdChip,
 });
 
 export type PdComboboxEvents = {
-    onPdInput: EventName<PdComboboxCustomEvent<InputChangeEventDetail>>,
-    onPdChange: EventName<PdComboboxCustomEvent<ComboboxItem | ComboboxItem[]>>,
-    onPdBlur: EventName<PdComboboxCustomEvent<void>>,
-    onPdFocus: EventName<PdComboboxCustomEvent<void>>
+  onPdInput: EventName<PdComboboxCustomEvent<InputChangeEventDetail>>,
+  onPdChange: EventName<PdComboboxCustomEvent<ComboboxItem | ComboboxItem[]>>,
+  onPdBlur: EventName<PdComboboxCustomEvent<void>>,
+  onPdFocus: EventName<PdComboboxCustomEvent<void>>
 };
 
 export const PdCombobox: StencilReactComponent<PdComboboxElement, PdComboboxEvents, Components.PdCombobox> = /*@__PURE__*/ createComponent<PdComboboxElement, PdComboboxEvents, Components.PdCombobox>({
@@ -161,22 +168,22 @@ export const PdCombobox: StencilReactComponent<PdComboboxElement, PdComboboxEven
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
-        onPdInput: 'pd-input',
-        onPdChange: 'pd-change',
-        onPdBlur: 'pd-blur',
-        onPdFocus: 'pd-focus'
+      onPdInput: 'pd-input',
+      onPdChange: 'pd-change',
+      onPdBlur: 'pd-blur',
+      onPdFocus: 'pd-focus'
     } as PdComboboxEvents,
-    defineCustomElement: definePdCombobox
+    defineCustomElement: definePdCombobox,
 });
 
 export type PdDatepickerEvents = {
-    onPdChange: EventName<PdDatepickerCustomEvent<{ selectedDates: Date[]; dateStr: string }>>,
-    onPdOpen: EventName<PdDatepickerCustomEvent<{ selectedDates: Date[]; dateStr: string }>>,
-    onPdClose: EventName<PdDatepickerCustomEvent<{ selectedDates: Date[]; dateStr: string }>>,
-    onPdMonthChange: EventName<PdDatepickerCustomEvent<{ selectedDates: Date[]; dateStr: string; }>>,
-    onPdYearChange: EventName<PdDatepickerCustomEvent<{ selectedDates: Date[]; dateStr: string }>>,
-    onPdReady: EventName<PdDatepickerCustomEvent<{ selectedDates: Date[]; dateStr: string }>>,
-    onPdValueUpdate: EventName<PdDatepickerCustomEvent<{ selectedDates: Date[]; dateStr: string; }>>
+  onPdChange: EventName<PdDatepickerCustomEvent<{ selectedDates: Date[]; dateStr: string }>>,
+  onPdOpen: EventName<PdDatepickerCustomEvent<{ selectedDates: Date[]; dateStr: string }>>,
+  onPdClose: EventName<PdDatepickerCustomEvent<{ selectedDates: Date[]; dateStr: string }>>,
+  onPdMonthChange: EventName<PdDatepickerCustomEvent<{ selectedDates: Date[]; dateStr: string; }>>,
+  onPdYearChange: EventName<PdDatepickerCustomEvent<{ selectedDates: Date[]; dateStr: string }>>,
+  onPdReady: EventName<PdDatepickerCustomEvent<{ selectedDates: Date[]; dateStr: string }>>,
+  onPdValueUpdate: EventName<PdDatepickerCustomEvent<{ selectedDates: Date[]; dateStr: string; }>>
 };
 
 export const PdDatepicker: StencilReactComponent<PdDatepickerElement, PdDatepickerEvents, Components.PdDatepicker> = /*@__PURE__*/ createComponent<PdDatepickerElement, PdDatepickerEvents, Components.PdDatepicker>({
@@ -185,26 +192,30 @@ export const PdDatepicker: StencilReactComponent<PdDatepickerElement, PdDatepick
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
-        onPdChange: 'pd-change',
-        onPdOpen: 'pd-open',
-        onPdClose: 'pd-close',
-        onPdMonthChange: 'pd-month-change',
-        onPdYearChange: 'pd-year-change',
-        onPdReady: 'pd-ready',
-        onPdValueUpdate: 'pd-value-update'
+      onPdChange: 'pd-change',
+      onPdOpen: 'pd-open',
+      onPdClose: 'pd-close',
+      onPdMonthChange: 'pd-month-change',
+      onPdYearChange: 'pd-year-change',
+      onPdReady: 'pd-ready',
+      onPdValueUpdate: 'pd-value-update'
     } as PdDatepickerEvents,
-    defineCustomElement: definePdDatepicker
+    defineCustomElement: definePdDatepicker,
 });
 
-export type PdDropdownEvents = { onPdChange: EventName<PdDropdownCustomEvent<DropdownItem>> };
+export type PdDropdownEvents = {
+  onPdChange: EventName<PdDropdownCustomEvent<DropdownItem>>
+};
 
 export const PdDropdown: StencilReactComponent<PdDropdownElement, PdDropdownEvents, Components.PdDropdown> = /*@__PURE__*/ createComponent<PdDropdownElement, PdDropdownEvents, Components.PdDropdown>({
     tagName: 'pd-dropdown',
     elementClass: PdDropdownElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onPdChange: 'pd-change' } as PdDropdownEvents,
-    defineCustomElement: definePdDropdown
+    events: {
+      onPdChange: 'pd-change'
+    } as PdDropdownEvents,
+    defineCustomElement: definePdDropdown,
 });
 
 export type PdDropdownItemEvents = NonNullable<unknown>;
@@ -215,7 +226,7 @@ export const PdDropdownItem: StencilReactComponent<PdDropdownItemElement, PdDrop
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as PdDropdownItemEvents,
-    defineCustomElement: definePdDropdownItem
+    defineCustomElement: definePdDropdownItem,
 });
 
 export type PdIconEvents = NonNullable<unknown>;
@@ -226,14 +237,14 @@ export const PdIcon: StencilReactComponent<PdIconElement, PdIconEvents, Componen
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as PdIconEvents,
-    defineCustomElement: definePdIcon
+    defineCustomElement: definePdIcon,
 });
 
 export type PdInputEvents = {
-    onPdInput: EventName<PdInputCustomEvent<KeyboardEvent>>,
-    onPdChange: EventName<PdInputCustomEvent<InputChangeEventDetail>>,
-    onPdBlur: EventName<PdInputCustomEvent<void>>,
-    onPdFocus: EventName<PdInputCustomEvent<void>>
+  onPdInput: EventName<PdInputCustomEvent<KeyboardEvent>>,
+  onPdChange: EventName<PdInputCustomEvent<InputChangeEventDetail>>,
+  onPdBlur: EventName<PdInputCustomEvent<void>>,
+  onPdFocus: EventName<PdInputCustomEvent<void>>
 };
 
 export const PdInput: StencilReactComponent<PdInputElement, PdInputEvents, Components.PdInput> = /*@__PURE__*/ createComponent<PdInputElement, PdInputEvents, Components.PdInput>({
@@ -242,12 +253,12 @@ export const PdInput: StencilReactComponent<PdInputElement, PdInputEvents, Compo
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
-        onPdInput: 'pd-input',
-        onPdChange: 'pd-change',
-        onPdBlur: 'pd-blur',
-        onPdFocus: 'pd-focus'
+      onPdInput: 'pd-input',
+      onPdChange: 'pd-change',
+      onPdBlur: 'pd-blur',
+      onPdFocus: 'pd-focus'
     } as PdInputEvents,
-    defineCustomElement: definePdInput
+    defineCustomElement: definePdInput,
 });
 
 export type PdLabelEvents = NonNullable<unknown>;
@@ -258,7 +269,7 @@ export const PdLabel: StencilReactComponent<PdLabelElement, PdLabelEvents, Compo
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as PdLabelEvents,
-    defineCustomElement: definePdLabel
+    defineCustomElement: definePdLabel,
 });
 
 export type PdListEvents = NonNullable<unknown>;
@@ -269,7 +280,7 @@ export const PdList: StencilReactComponent<PdListElement, PdListEvents, Componen
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as PdListEvents,
-    defineCustomElement: definePdList
+    defineCustomElement: definePdList,
 });
 
 export type PdListItemEvents = NonNullable<unknown>;
@@ -280,15 +291,15 @@ export const PdListItem: StencilReactComponent<PdListItemElement, PdListItemEven
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as PdListItemEvents,
-    defineCustomElement: definePdListItem
+    defineCustomElement: definePdListItem,
 });
 
 export type PdListItemExpandableEvents = {
-    onPdEdit: EventName<PdListItemExpandableCustomEvent<void>>,
-    onPdExpand: EventName<PdListItemExpandableCustomEvent<void>>,
-    onPdSelected: EventName<PdListItemExpandableCustomEvent<boolean>>,
-    onPdCollapsed: EventName<PdListItemExpandableCustomEvent<boolean>>,
-    onPdContentClick: EventName<PdListItemExpandableCustomEvent<void>>
+  onPdEdit: EventName<PdListItemExpandableCustomEvent<void>>,
+  onPdExpand: EventName<PdListItemExpandableCustomEvent<void>>,
+  onPdSelected: EventName<PdListItemExpandableCustomEvent<boolean>>,
+  onPdCollapsed: EventName<PdListItemExpandableCustomEvent<boolean>>,
+  onPdContentClick: EventName<PdListItemExpandableCustomEvent<void>>
 };
 
 export const PdListItemExpandable: StencilReactComponent<PdListItemExpandableElement, PdListItemExpandableEvents, Components.PdListItemExpandable> = /*@__PURE__*/ createComponent<PdListItemExpandableElement, PdListItemExpandableEvents, Components.PdListItemExpandable>({
@@ -297,13 +308,13 @@ export const PdListItemExpandable: StencilReactComponent<PdListItemExpandableEle
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
-        onPdEdit: 'pd-edit',
-        onPdExpand: 'pd-expand',
-        onPdSelected: 'pd-selected',
-        onPdCollapsed: 'pd-collapsed',
-        onPdContentClick: 'pd-content-click'
+      onPdEdit: 'pd-edit',
+      onPdExpand: 'pd-expand',
+      onPdSelected: 'pd-selected',
+      onPdCollapsed: 'pd-collapsed',
+      onPdContentClick: 'pd-content-click'
     } as PdListItemExpandableEvents,
-    defineCustomElement: definePdListItemExpandable
+    defineCustomElement: definePdListItemExpandable,
 });
 
 export type PdMenuEvents = NonNullable<unknown>;
@@ -314,7 +325,7 @@ export const PdMenu: StencilReactComponent<PdMenuElement, PdMenuEvents, Componen
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as PdMenuEvents,
-    defineCustomElement: definePdMenu
+    defineCustomElement: definePdMenu,
 });
 
 export type PdMenuItemEvents = NonNullable<unknown>;
@@ -325,13 +336,13 @@ export const PdMenuItem: StencilReactComponent<PdMenuItemElement, PdMenuItemEven
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as PdMenuItemEvents,
-    defineCustomElement: definePdMenuItem
+    defineCustomElement: definePdMenuItem,
 });
 
 export type PdModalEvents = {
-    onPdClosed: EventName<PdModalCustomEvent<void>>,
-    onPdBackdrop: EventName<PdModalCustomEvent<void>>,
-    onPdEscape: EventName<PdModalCustomEvent<void>>
+  onPdClosed: EventName<PdModalCustomEvent<void>>,
+  onPdBackdrop: EventName<PdModalCustomEvent<void>>,
+  onPdEscape: EventName<PdModalCustomEvent<void>>
 };
 
 export const PdModal: StencilReactComponent<PdModalElement, PdModalEvents, Components.PdModal> = /*@__PURE__*/ createComponent<PdModalElement, PdModalEvents, Components.PdModal>({
@@ -340,22 +351,26 @@ export const PdModal: StencilReactComponent<PdModalElement, PdModalEvents, Compo
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
-        onPdClosed: 'pd-closed',
-        onPdBackdrop: 'pd-backdrop',
-        onPdEscape: 'pd-escape'
+      onPdClosed: 'pd-closed',
+      onPdBackdrop: 'pd-backdrop',
+      onPdEscape: 'pd-escape'
     } as PdModalEvents,
-    defineCustomElement: definePdModal
+    defineCustomElement: definePdModal,
 });
 
-export type PdNavbarEvents = { onPdMenu: EventName<PdNavbarCustomEvent<void>> };
+export type PdNavbarEvents = {
+  onPdMenu: EventName<PdNavbarCustomEvent<void>>
+};
 
 export const PdNavbar: StencilReactComponent<PdNavbarElement, PdNavbarEvents, Components.PdNavbar> = /*@__PURE__*/ createComponent<PdNavbarElement, PdNavbarEvents, Components.PdNavbar>({
     tagName: 'pd-navbar',
     elementClass: PdNavbarElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onPdMenu: 'pd-menu' } as PdNavbarEvents,
-    defineCustomElement: definePdNavbar
+    events: {
+      onPdMenu: 'pd-menu'
+    } as PdNavbarEvents,
+    defineCustomElement: definePdNavbar,
 });
 
 export type PdNavbarItemEvents = NonNullable<unknown>;
@@ -366,29 +381,37 @@ export const PdNavbarItem: StencilReactComponent<PdNavbarItemElement, PdNavbarIt
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as PdNavbarItemEvents,
-    defineCustomElement: definePdNavbarItem
+    defineCustomElement: definePdNavbarItem,
 });
 
-export type PdPaginationEvents = { onPdChange: EventName<PdPaginationCustomEvent<number>> };
+export type PdPaginationEvents = {
+  onPdChange: EventName<PdPaginationCustomEvent<number>>
+};
 
 export const PdPagination: StencilReactComponent<PdPaginationElement, PdPaginationEvents, Components.PdPagination> = /*@__PURE__*/ createComponent<PdPaginationElement, PdPaginationEvents, Components.PdPagination>({
     tagName: 'pd-pagination',
     elementClass: PdPaginationElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onPdChange: 'pd-change' } as PdPaginationEvents,
-    defineCustomElement: definePdPagination
+    events: {
+      onPdChange: 'pd-change'
+    } as PdPaginationEvents,
+    defineCustomElement: definePdPagination,
 });
 
-export type PdPanelEvents = { onPdCollapsed: EventName<PdPanelCustomEvent<any>> };
+export type PdPanelEvents = {
+  onPdCollapsed: EventName<PdPanelCustomEvent<any>>
+};
 
 export const PdPanel: StencilReactComponent<PdPanelElement, PdPanelEvents, Components.PdPanel> = /*@__PURE__*/ createComponent<PdPanelElement, PdPanelEvents, Components.PdPanel>({
     tagName: 'pd-panel',
     elementClass: PdPanelElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onPdCollapsed: 'pd-collapsed' } as PdPanelEvents,
-    defineCustomElement: definePdPanel
+    events: {
+      onPdCollapsed: 'pd-collapsed'
+    } as PdPanelEvents,
+    defineCustomElement: definePdPanel,
 });
 
 export type PdPanelContentEvents = NonNullable<unknown>;
@@ -399,7 +422,7 @@ export const PdPanelContent: StencilReactComponent<PdPanelContentElement, PdPane
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as PdPanelContentEvents,
-    defineCustomElement: definePdPanelContent
+    defineCustomElement: definePdPanelContent,
 });
 
 export type PdPanelFooterEvents = NonNullable<unknown>;
@@ -410,18 +433,22 @@ export const PdPanelFooter: StencilReactComponent<PdPanelFooterElement, PdPanelF
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as PdPanelFooterEvents,
-    defineCustomElement: definePdPanelFooter
+    defineCustomElement: definePdPanelFooter,
 });
 
-export type PdPanelHeaderEvents = { onPdHover: EventName<PdPanelHeaderCustomEvent<boolean>> };
+export type PdPanelHeaderEvents = {
+  onPdHover: EventName<PdPanelHeaderCustomEvent<boolean>>
+};
 
 export const PdPanelHeader: StencilReactComponent<PdPanelHeaderElement, PdPanelHeaderEvents, Components.PdPanelHeader> = /*@__PURE__*/ createComponent<PdPanelHeaderElement, PdPanelHeaderEvents, Components.PdPanelHeader>({
     tagName: 'pd-panel-header',
     elementClass: PdPanelHeaderElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onPdHover: 'pd-hover' } as PdPanelHeaderEvents,
-    defineCustomElement: definePdPanelHeader
+    events: {
+      onPdHover: 'pd-hover'
+    } as PdPanelHeaderEvents,
+    defineCustomElement: definePdPanelHeader,
 });
 
 export type PdProgressBarEvents = NonNullable<unknown>;
@@ -432,7 +459,7 @@ export const PdProgressBar: StencilReactComponent<PdProgressBarElement, PdProgre
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as PdProgressBarEvents,
-    defineCustomElement: definePdProgressBar
+    defineCustomElement: definePdProgressBar,
 });
 
 export type PdRadioEvents = NonNullable<unknown>;
@@ -443,26 +470,30 @@ export const PdRadio: StencilReactComponent<PdRadioElement, PdRadioEvents, Compo
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as PdRadioEvents,
-    defineCustomElement: definePdRadio
+    defineCustomElement: definePdRadio,
 });
 
-export type PdRadioGroupEvents = { onPdChange: EventName<PdRadioGroupCustomEvent<string>> };
+export type PdRadioGroupEvents = {
+  onPdChange: EventName<PdRadioGroupCustomEvent<string>>
+};
 
 export const PdRadioGroup: StencilReactComponent<PdRadioGroupElement, PdRadioGroupEvents, Components.PdRadioGroup> = /*@__PURE__*/ createComponent<PdRadioGroupElement, PdRadioGroupEvents, Components.PdRadioGroup>({
     tagName: 'pd-radio-group',
     elementClass: PdRadioGroupElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onPdChange: 'pd-change' } as PdRadioGroupEvents,
-    defineCustomElement: definePdRadioGroup
+    events: {
+      onPdChange: 'pd-change'
+    } as PdRadioGroupEvents,
+    defineCustomElement: definePdRadioGroup,
 });
 
 export type PdSearchEvents = {
-    onPdInput: EventName<PdSearchCustomEvent<InputChangeEventDetail>>,
-    onPdChange: EventName<PdSearchCustomEvent<InputChangeEventDetail>>,
-    onPdSearch: EventName<PdSearchCustomEvent<InputChangeEventDetail>>,
-    onPdBlur: EventName<PdSearchCustomEvent<void>>,
-    onPdFocus: EventName<PdSearchCustomEvent<void>>
+  onPdInput: EventName<PdSearchCustomEvent<InputChangeEventDetail>>,
+  onPdChange: EventName<PdSearchCustomEvent<InputChangeEventDetail>>,
+  onPdSearch: EventName<PdSearchCustomEvent<InputChangeEventDetail>>,
+  onPdBlur: EventName<PdSearchCustomEvent<void>>,
+  onPdFocus: EventName<PdSearchCustomEvent<void>>
 };
 
 export const PdSearch: StencilReactComponent<PdSearchElement, PdSearchEvents, Components.PdSearch> = /*@__PURE__*/ createComponent<PdSearchElement, PdSearchEvents, Components.PdSearch>({
@@ -471,13 +502,13 @@ export const PdSearch: StencilReactComponent<PdSearchElement, PdSearchEvents, Co
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
-        onPdInput: 'pd-input',
-        onPdChange: 'pd-change',
-        onPdSearch: 'pd-search',
-        onPdBlur: 'pd-blur',
-        onPdFocus: 'pd-focus'
+      onPdInput: 'pd-input',
+      onPdChange: 'pd-change',
+      onPdSearch: 'pd-search',
+      onPdBlur: 'pd-blur',
+      onPdFocus: 'pd-focus'
     } as PdSearchEvents,
-    defineCustomElement: definePdSearch
+    defineCustomElement: definePdSearch,
 });
 
 export type PdSidebarEvents = NonNullable<unknown>;
@@ -488,7 +519,7 @@ export const PdSidebar: StencilReactComponent<PdSidebarElement, PdSidebarEvents,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as PdSidebarEvents,
-    defineCustomElement: definePdSidebar
+    defineCustomElement: definePdSidebar,
 });
 
 export type PdSidebarItemEvents = NonNullable<unknown>;
@@ -499,7 +530,7 @@ export const PdSidebarItem: StencilReactComponent<PdSidebarItemElement, PdSideba
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as PdSidebarItemEvents,
-    defineCustomElement: definePdSidebarItem
+    defineCustomElement: definePdSidebarItem,
 });
 
 export type PdSkeletonEvents = NonNullable<unknown>;
@@ -510,12 +541,12 @@ export const PdSkeleton: StencilReactComponent<PdSkeletonElement, PdSkeletonEven
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as PdSkeletonEvents,
-    defineCustomElement: definePdSkeleton
+    defineCustomElement: definePdSkeleton,
 });
 
 export type PdSliderEvents = {
-    onPdInput: EventName<PdSliderCustomEvent<number>>,
-    onPdChange: EventName<PdSliderCustomEvent<number>>
+  onPdInput: EventName<PdSliderCustomEvent<number>>,
+  onPdChange: EventName<PdSliderCustomEvent<number>>
 };
 
 export const PdSlider: StencilReactComponent<PdSliderElement, PdSliderEvents, Components.PdSlider> = /*@__PURE__*/ createComponent<PdSliderElement, PdSliderEvents, Components.PdSlider>({
@@ -524,15 +555,15 @@ export const PdSlider: StencilReactComponent<PdSliderElement, PdSliderEvents, Co
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
-        onPdInput: 'pd-input',
-        onPdChange: 'pd-change'
+      onPdInput: 'pd-input',
+      onPdChange: 'pd-change'
     } as PdSliderEvents,
-    defineCustomElement: definePdSlider
+    defineCustomElement: definePdSlider,
 });
 
 export type PdSortEvents = {
-    onPdChange: EventName<PdSortCustomEvent<SortDropdownItem>>,
-    onPdReverse: EventName<PdSortCustomEvent<SortDropdownItem>>
+  onPdChange: EventName<PdSortCustomEvent<SortDropdownItem>>,
+  onPdReverse: EventName<PdSortCustomEvent<SortDropdownItem>>
 };
 
 export const PdSort: StencilReactComponent<PdSortElement, PdSortEvents, Components.PdSort> = /*@__PURE__*/ createComponent<PdSortElement, PdSortEvents, Components.PdSort>({
@@ -541,21 +572,21 @@ export const PdSort: StencilReactComponent<PdSortElement, PdSortEvents, Componen
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
-        onPdChange: 'pd-change',
-        onPdReverse: 'pd-reverse'
+      onPdChange: 'pd-change',
+      onPdReverse: 'pd-reverse'
     } as PdSortEvents,
-    defineCustomElement: definePdSort
+    defineCustomElement: definePdSort,
 });
 
 export type PdTableEvents = {
-    onPdSelected: EventName<PdTableCustomEvent<SelectedEvent>>,
-    onPdEdit: EventName<PdTableCustomEvent<any>>,
-    onPdView: EventName<PdTableCustomEvent<any>>,
-    onPdDelete: EventName<PdTableCustomEvent<any>>,
-    onPdClickedRow: EventName<PdTableCustomEvent<any>>,
-    onPdSort: EventName<PdTableCustomEvent<{}>>,
-    onPdFilterChange: EventName<PdTableCustomEvent<{}>>,
-    onPdFilterInput: EventName<PdTableCustomEvent<string>>
+  onPdSelected: EventName<PdTableCustomEvent<SelectedEvent>>,
+  onPdEdit: EventName<PdTableCustomEvent<any>>,
+  onPdView: EventName<PdTableCustomEvent<any>>,
+  onPdDelete: EventName<PdTableCustomEvent<any>>,
+  onPdClickedRow: EventName<PdTableCustomEvent<any>>,
+  onPdSort: EventName<PdTableCustomEvent<{}>>,
+  onPdFilterChange: EventName<PdTableCustomEvent<{}>>,
+  onPdFilterInput: EventName<PdTableCustomEvent<string>>
 };
 
 export const PdTable: StencilReactComponent<PdTableElement, PdTableEvents, Components.PdTable> = /*@__PURE__*/ createComponent<PdTableElement, PdTableEvents, Components.PdTable>({
@@ -564,22 +595,22 @@ export const PdTable: StencilReactComponent<PdTableElement, PdTableEvents, Compo
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
-        onPdSelected: 'pd-selected',
-        onPdEdit: 'pd-edit',
-        onPdView: 'pd-view',
-        onPdDelete: 'pd-delete',
-        onPdClickedRow: 'pd-clicked-row',
-        onPdSort: 'pd-sort',
-        onPdFilterChange: 'pd-filter-change',
-        onPdFilterInput: 'pd-filter-input'
+      onPdSelected: 'pd-selected',
+      onPdEdit: 'pd-edit',
+      onPdView: 'pd-view',
+      onPdDelete: 'pd-delete',
+      onPdClickedRow: 'pd-clicked-row',
+      onPdSort: 'pd-sort',
+      onPdFilterChange: 'pd-filter-change',
+      onPdFilterInput: 'pd-filter-input'
     } as PdTableEvents,
-    defineCustomElement: definePdTable
+    defineCustomElement: definePdTable,
 });
 
 export type PdTableFilterEvents = {
-    onPdConfirm: EventName<PdTableFilterCustomEvent<string>>,
-    onPdClose: EventName<PdTableFilterCustomEvent<void>>,
-    onPdFilterInput: EventName<PdTableFilterCustomEvent<string>>
+  onPdConfirm: EventName<PdTableFilterCustomEvent<string>>,
+  onPdClose: EventName<PdTableFilterCustomEvent<void>>,
+  onPdFilterInput: EventName<PdTableFilterCustomEvent<string>>
 };
 
 export const PdTableFilter: StencilReactComponent<PdTableFilterElement, PdTableFilterEvents, Components.PdTableFilter> = /*@__PURE__*/ createComponent<PdTableFilterElement, PdTableFilterEvents, Components.PdTableFilter>({
@@ -588,29 +619,33 @@ export const PdTableFilter: StencilReactComponent<PdTableFilterElement, PdTableF
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
-        onPdConfirm: 'pd-confirm',
-        onPdClose: 'pd-close',
-        onPdFilterInput: 'pd-filter-input'
+      onPdConfirm: 'pd-confirm',
+      onPdClose: 'pd-close',
+      onPdFilterInput: 'pd-filter-input'
     } as PdTableFilterEvents,
-    defineCustomElement: definePdTableFilter
+    defineCustomElement: definePdTableFilter,
 });
 
-export type PdTabsEvents = { onPdChange: EventName<PdTabsCustomEvent<TabValue>> };
+export type PdTabsEvents = {
+  onPdChange: EventName<PdTabsCustomEvent<TabValue>>
+};
 
 export const PdTabs: StencilReactComponent<PdTabsElement, PdTabsEvents, Components.PdTabs> = /*@__PURE__*/ createComponent<PdTabsElement, PdTabsEvents, Components.PdTabs>({
     tagName: 'pd-tabs',
     elementClass: PdTabsElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onPdChange: 'pd-change' } as PdTabsEvents,
-    defineCustomElement: definePdTabs
+    events: {
+      onPdChange: 'pd-change'
+    } as PdTabsEvents,
+    defineCustomElement: definePdTabs,
 });
 
 export type PdTextareaEvents = {
-    onPdChange: EventName<PdTextareaCustomEvent<string>>,
-    onPdInput: EventName<PdTextareaCustomEvent<KeyboardEvent>>,
-    onPdBlur: EventName<PdTextareaCustomEvent<FocusEvent>>,
-    onPdFocus: EventName<PdTextareaCustomEvent<FocusEvent>>
+  onPdChange: EventName<PdTextareaCustomEvent<string>>,
+  onPdInput: EventName<PdTextareaCustomEvent<KeyboardEvent>>,
+  onPdBlur: EventName<PdTextareaCustomEvent<FocusEvent>>,
+  onPdFocus: EventName<PdTextareaCustomEvent<FocusEvent>>
 };
 
 export const PdTextarea: StencilReactComponent<PdTextareaElement, PdTextareaEvents, Components.PdTextarea> = /*@__PURE__*/ createComponent<PdTextareaElement, PdTextareaEvents, Components.PdTextarea>({
@@ -619,12 +654,12 @@ export const PdTextarea: StencilReactComponent<PdTextareaElement, PdTextareaEven
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
-        onPdChange: 'pd-change',
-        onPdInput: 'pd-input',
-        onPdBlur: 'pd-blur',
-        onPdFocus: 'pd-focus'
+      onPdChange: 'pd-change',
+      onPdInput: 'pd-input',
+      onPdBlur: 'pd-blur',
+      onPdFocus: 'pd-focus'
     } as PdTextareaEvents,
-    defineCustomElement: definePdTextarea
+    defineCustomElement: definePdTextarea,
 });
 
 export type PdTimelineEvents = NonNullable<unknown>;
@@ -635,7 +670,7 @@ export const PdTimeline: StencilReactComponent<PdTimelineElement, PdTimelineEven
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as PdTimelineEvents,
-    defineCustomElement: definePdTimeline
+    defineCustomElement: definePdTimeline,
 });
 
 export type PdTimelineDateEvents = NonNullable<unknown>;
@@ -646,16 +681,20 @@ export const PdTimelineDate: StencilReactComponent<PdTimelineDateElement, PdTime
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as PdTimelineDateEvents,
-    defineCustomElement: definePdTimelineDate
+    defineCustomElement: definePdTimelineDate,
 });
 
-export type PdToastEvents = { onPdClosed: EventName<PdToastCustomEvent<any>> };
+export type PdToastEvents = {
+  onPdClosed: EventName<PdToastCustomEvent<any>>
+};
 
 export const PdToast: StencilReactComponent<PdToastElement, PdToastEvents, Components.PdToast> = /*@__PURE__*/ createComponent<PdToastElement, PdToastEvents, Components.PdToast>({
     tagName: 'pd-toast',
     elementClass: PdToastElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: { onPdClosed: 'pd-closed' } as PdToastEvents,
-    defineCustomElement: definePdToast
+    events: {
+      onPdClosed: 'pd-closed'
+    } as PdToastEvents,
+    defineCustomElement: definePdToast,
 });
