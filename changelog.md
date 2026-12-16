@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `pd-table` renders the `info` status icon.
+- `pd-table` keeps keyboard focus on the column's filter button after clearing or confirming a filter, or closing it with Escape.
 - Icon-only buttons have accessible names (modal, toast, alert, chip, search, combobox, datepicker, table, table-filter, list-item-expandable, panel-header, navbar, menu).
 - Expand/collapse buttons expose `aria-expanded`; `pd-table` exposes the sort state via `aria-sort`.
 - Status icons and `pd-alert` type icons have text alternatives.

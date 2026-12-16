@@ -1,6 +1,7 @@
 import { newSpecPage, SpecPage } from '@stencil/core/testing';
 import { PdColumn, PdTableRow } from '../../../types';
 import { Checkbox } from '../../pd-checkbox/pd-checkbox';
+import { Icon } from '../../pd-icon/pd-icon';
 import { Pagination } from '../../pd-pagination/pd-pagination';
 import { TableFilter } from '../../pd-table-filter/pd-table-filter';
 import { Table } from '../pd-table';
@@ -37,6 +38,8 @@ describe('pd-table', () => {
 
     let page: SpecPage;
 
+    afterEach(() => jest.restoreAllMocks());
+
     // frameworks set props as properties after the element is created
     async function renderWithProps(props: Partial<HTMLPdTableElement>) {
         page = await newSpecPage({ components: [Table, TableFilter, Checkbox, Pagination], html: '' });
@@ -53,6 +56,18 @@ describe('pd-table', () => {
     it('renders initial rows set as properties', async () => {
         const el = await renderWithProps({ columns, rows });
         expect(el.shadowRoot.querySelectorAll('.pd-table-horizontal-scroll .pd-table-row').length).toBe(2);
+    });
+
+    it('renders an accessible info status icon', async () => {
+        page = await newSpecPage({ components: [Table, Icon], html: '' });
+        const el = page.doc.createElement('pd-table');
+        Object.assign(el, { columns, rows: [{ name: 'Anna', pdStatus: 'info' }], showStatus: true });
+        page.body.appendChild(el);
+        await page.waitForChanges();
+
+        const icon = el.shadowRoot.querySelector<HTMLPdIconElement>('[data-test="pd-table-cell-status"] pd-icon');
+        expect(icon.name).toBe('status_blue');
+        expect(icon.getAttribute('aria-label')).toBe('Status: Information');
     });
 
     it.each([
@@ -102,6 +117,83 @@ describe('pd-table', () => {
         expect(changes.mock.calls[1][0].detail).toEqual({});
         expect(sorts).not.toHaveBeenCalled();
         expect(el.shadowRoot.querySelector('.pd-table-filter-clear')).toBeNull();
+    });
+
+    it('focuses the same column after clearing its filter without sorting', async () => {
+        const el = await renderWithProps({
+            columns: [
+                { ...columns[0], filter: true },
+                { ...columns[0], columnName: 'other', filter: true, sortable: true },
+            ],
+            rows,
+        });
+        const headers = el.shadowRoot.querySelectorAll('.pd-table-horizontal-scroll [role="columnheader"]');
+        headers[1].querySelector<HTMLButtonElement>('.pd-table-filter').click();
+        el.shadowRoot.querySelector('pd-table-filter').dispatchEvent(new CustomEvent('pd-confirm', { detail: 'Anna' }));
+        await page.waitForChanges();
+
+        const clear = headers[1].querySelector<HTMLButtonElement>('.pd-table-filter-clear-button');
+        // Stencil's mock shadow root does not track activeElement.
+        Object.defineProperty(el.shadowRoot, 'activeElement', { configurable: true, value: clear });
+        const focus = jest.spyOn(HTMLElement.prototype, 'focus');
+        const sorts = jest.fn();
+        el.addEventListener('pd-sort', sorts);
+        clear.click();
+        await page.waitForChanges();
+
+        expect(focus.mock.contexts).toContain(headers[1].querySelector('.pd-table-filter'));
+        expect(sorts).not.toHaveBeenCalled();
+    });
+
+    it('focuses the filter button after confirming a filter', async () => {
+        const el = await renderWithProps({ columns: [{ ...columns[0], filter: true }], rows });
+        el.shadowRoot.querySelector<HTMLButtonElement>('.pd-table-filter').click();
+        await page.waitForChanges();
+        const filter = el.shadowRoot.querySelector('pd-table-filter');
+        Object.defineProperty(el.shadowRoot, 'activeElement', { configurable: true, value: filter });
+        const focus = jest.spyOn(HTMLElement.prototype, 'focus');
+        filter.dispatchEvent(new CustomEvent('pd-confirm', { detail: 'Anna' }));
+        await page.waitForChanges();
+
+        expect(focus.mock.contexts).toContain(el.shadowRoot.querySelector('.pd-table-filter-clear-open'));
+    });
+
+    it('focuses the filter button after Escape', async () => {
+        const el = await renderWithProps({ columns: [{ ...columns[0], filter: true }], rows });
+        el.shadowRoot.querySelector<HTMLButtonElement>('.pd-table-filter').click();
+        await page.waitForChanges();
+        const filter = el.shadowRoot.querySelector('pd-table-filter');
+        Object.defineProperty(el.shadowRoot, 'activeElement', { configurable: true, value: filter });
+        const focus = jest.spyOn(HTMLElement.prototype, 'focus');
+        el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        await page.waitForChanges();
+
+        expect(focus.mock.contexts).toContain(el.shadowRoot.querySelector('.pd-table-filter'));
+        expect(filter.classList.contains('pd-table-filter-hidden')).toBe(true);
+    });
+
+    it('does not restore focus when clicking outside the filter', async () => {
+        const el = await renderWithProps({ columns: [{ ...columns[0], filter: true }], rows });
+        el.shadowRoot.querySelector<HTMLButtonElement>('.pd-table-filter').click();
+        await page.waitForChanges();
+        const focus = jest.spyOn(HTMLElement.prototype, 'focus');
+        page.body.click();
+        await page.waitForChanges();
+
+        expect(focus).not.toHaveBeenCalled();
+        expect(el.shadowRoot.querySelector('pd-table-filter').classList.contains('pd-table-filter-hidden')).toBe(true);
+    });
+
+    it('does not restore focus when focus is outside the table', async () => {
+        const el = await renderWithProps({ columns: [{ ...columns[0], filter: true }], rows });
+        el.shadowRoot.querySelector<HTMLButtonElement>('.pd-table-filter').click();
+        await page.waitForChanges();
+        Object.defineProperty(el.shadowRoot, 'activeElement', { configurable: true, value: null });
+        const focus = jest.spyOn(HTMLElement.prototype, 'focus');
+        el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        await page.waitForChanges();
+
+        expect(focus).not.toHaveBeenCalled();
     });
 
     it('keeps selectedStatus indeterminate on load with externalRowHandling', async () => {

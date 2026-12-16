@@ -54,6 +54,7 @@ import * as S from './pd-table.store';
 export class Table implements ComponentInterface, ComponentWillLoad, ComponentDidLoad, ComponentDidUpdate {
     private filterElement: HTMLPdTableFilterElement;
     private headerRefs: Record<string, HTMLElement> = {};
+    private filterFocusColumn?: string;
     private popper: Instance;
     private state: S.TableState;
 
@@ -233,7 +234,10 @@ export class Table implements ComponentInterface, ComponentWillLoad, ComponentDi
 
     @Listen('keydown')
     handleKeyDown(ev: KeyboardEvent) {
-        if (ev.key === 'Escape') S.closeFilter(this.state);
+        if (ev.key === 'Escape' && this.state.filterOpen) {
+            this.restoreFilterFocus(this.state.currentFilter);
+            S.closeFilter(this.state);
+        }
     }
 
     constructor() {
@@ -283,10 +287,22 @@ export class Table implements ComponentInterface, ComponentWillLoad, ComponentDi
         this.filterElement.focusInput();
     }
 
+    public componentDidRender() {
+        if (this.filterFocusColumn === undefined) return;
+        const header = this.headerRefs[this.filterFocusColumn];
+        this.filterFocusColumn = undefined;
+        header?.querySelector<HTMLButtonElement>('.pd-table-filter, .pd-table-filter-clear-open')?.focus();
+    }
+
+    private restoreFilterFocus(columnName: string) {
+        if (this.element.shadowRoot.activeElement) this.filterFocusColumn = columnName;
+    }
+
     /**
      * new filter set
      */
     private filterConfirm(ev: CustomEvent<string>) {
+        this.restoreFilterFocus(this.state.currentFilter);
         S.setFilter(this.state, ev.detail, this.state.currentFilter);
         this.state.visibleRows = S.getVisibleRows(this.state, this.columns, this.externalRowHandling);
         S.initPaging(this.state, this.state.pageSize);
@@ -304,6 +320,7 @@ export class Table implements ComponentInterface, ComponentWillLoad, ComponentDi
 
     private clearFilter(ev: MouseEvent, columnName: string) {
         ev.stopPropagation();
+        this.restoreFilterFocus(columnName);
         S.setFilter(this.state, undefined, columnName);
         this.state.visibleRows = S.getVisibleRows(this.state, this.columns, this.externalRowHandling);
         S.initPaging(this.state, this.state.pageSize);
@@ -729,6 +746,8 @@ export class Table implements ComponentInterface, ComponentWillLoad, ComponentDi
                 return <pd-icon name="status_orange" size={3.6} iconTitle={statusIconTitles.warning}></pd-icon>;
             case 'danger':
                 return <pd-icon name="status_red" size={3.6} iconTitle={statusIconTitles.danger}></pd-icon>;
+            case 'info':
+                return <pd-icon name="status_blue" size={3.6} iconTitle={statusIconTitles.info}></pd-icon>;
             case 'unset':
                 return <pd-icon name="status_undefined" size={3.6} iconTitle={statusIconTitles.unset}></pd-icon>;
             default:
