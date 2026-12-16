@@ -10,6 +10,8 @@ wurde die vorliegende Bibliothek mit StencilJS umgesetzt und 2025 mit Wrapper f�
 Components Docs (Storybook):  
 https://parlamentsdienste-components.prod.sw.begasoft.ch
 
+Die Welcome-Seite zeigt die beim Storybook-Build aus `packages/core/package.json` übernommene Version der Component Library an. Dies gilt auch für das Docker-Image.
+
 **Links Dokumentation**
 
 - [StencilJS](https://stenciljs.com)

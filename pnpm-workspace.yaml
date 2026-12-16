@@ -57,3 +57,9 @@ allowBuilds:
     puppeteer: true
 linkWorkspacePackages: true
 minimumReleaseAge: 4320
+trustPolicy: no-downgrade
+# Known false positives: maintenance releases published without provenance after newer lines had it.
+trustPolicyExclude:
+    - 'chokidar@4.0.3'
+    - 'semver@5.7.2 || 6.3.1'
+    - 'undici-types@6.21.0'

@@ -147,9 +147,46 @@ neu packen und die neuen Tarballs erneut prüfen.
     ```
 
 - [ ] Dry-Runs sind erfolgreich; beachten: Sie garantieren weder Publish-Berechtigungen noch, dass die Version in der Registry noch frei ist.
-- [ ] Optional den [Release-Readiness-Skill](./.github/skills/release-readiness-pr-fen/SKILL.md) manuell ausführen. Er ergänzt die lokale Build-/Paketprüfung, ersetzt aber weder Tests noch die Prüfung der Remote-CI.
 
-## 9. Freigabe vor dem Publish
+## 9. Security und Supply Chain prüfen
+
+Blocker sind manipulierte Lockfiles, unerwartete Lifecycle-Skripte, abgeschwächte
+Supply-Chain-Einstellungen und unbewertete High-/Critical-Findings in ausgelieferten
+Abhängigkeiten.
+
+- [ ] Sicherheitsrelevante Änderungen seit dem letzten Release ermitteln (`vLAST` durch den letzten Release-Tag ersetzen) und jede Änderung bewusst prüfen:
+
+    ```bash
+    git diff vLAST -- '*package.json' pnpm-lock.yaml pnpm-workspace.yaml .npmrc .github/ docs/docker/ tools/
+    ```
+
+- [ ] Supply-Chain-Einstellungen in [pnpm-workspace.yaml](./pnpm-workspace.yaml) sind nicht abgeschwächt: `minimumReleaseAge`, `trustPolicy: no-downgrade` und eine minimale `allowBuilds`-Liste; kein `dangerouslyAllowAllBuilds`, `trustLockfile: true`, `strictDepBuilds: false` oder `blockExoticSubdeps: false`. Neue Einträge in `trustPolicyExclude` nennen nur exakte Versionen und sind begründet.
+- [ ] `pnpm install --frozen-lockfile` aus Schritt 4 hat das Lockfile gegen diese Regeln geprüft (`Lockfile passes supply-chain policies`).
+- [ ] Neue oder geänderte Dependencies, Registry-Quellen, `overrides` und Kataloge sind begründet.
+- [ ] Keine Lifecycle-Skripte in den `package.json`-Dateien; erwartete Ausgabe ist leer:
+
+    ```bash
+    git grep -nE '"(preinstall|install|postinstall|prepare|prepack|postpack|prepublish|prepublishOnly|publish|postpublish)"\s*:' -- '*package.json'
+    ```
+
+- [ ] CVEs in ausgelieferten Abhängigkeiten prüfen. `--prod` erfasst die `dependencies` aller Workspace-Projekte, auch der Test-Apps; für Nutzer relevant sind nur Pfade, die mit `packages__core`, `packages__angular`, `packages__react` oder `packages__vue` beginnen. High/Critical beheben oder mit Begründung zur Erreichbarkeit festhalten:
+
+    ```bash
+    pnpm audit --prod
+    ```
+
+- [ ] CVEs in den Entwicklungswerkzeugen prüfen. Diese laufen bei Installation, Build und Tests lokal; High/Critical in Werkzeugen, die dabei ausgeführt werden, vor dem Release aktualisieren oder bewusst zurückstellen:
+
+    ```bash
+    pnpm audit
+    ```
+
+- [ ] Beachten: `overrides` wirken nur im Workspace, nicht bei Nutzern. CVEs in ausgelieferten Abhängigkeiten über die direkte Abhängigkeit beheben. Fehlender Netzwerkzugriff gilt nicht als bestanden.
+- [ ] [GitHub Actions](./.github/workflows/): minimale `permissions`, keine gefährliche `pull_request_target`-Nutzung, keine Injection über nicht vertrauenswürdige Context-Werte in `run:`. Drittanbieter-Actions per Commit-SHA gepinnt; Major-Tags von `actions/*` und `docker/*` sind akzeptiert.
+- [ ] Build-, Release- und Compat-Skripte enthalten keine ungeprüften Downloads, kein `curl | sh` und keine dynamische Codeausführung.
+- [ ] [Storybook-Image](./docs/docker/Dockerfile.storybook): gepinntes Basis-Image, keine Root-Ausführung im finalen Image, keine unbeabsichtigt kopierten Repository-Inhalte. Für die lokal genutzten Images unter [tools/compat/](./tools/compat/) sind fehlendes Digest-Pinning und Root-Ausführung akzeptiert, solange keine sensiblen Verzeichnisse oder Docker-Sockets eingebunden werden.
+
+## 10. Freigabe vor dem Publish
 
 - [ ] Alle erforderlichen Prüfungen sind erfolgreich; offene Blocker behoben und verbleibende Hinweise dokumentiert.
 - [ ] Release-Änderungen sind geprüft und committed; der veröffentlichte Stand entspricht exakt dem geprüften Commit.
@@ -159,7 +196,7 @@ neu packen und die neuen Tarballs erneut prüfen.
 - [ ] Nach der abschliessenden Prüfung weder Quellen noch Tarballs verändern. Bei Änderungen die betroffenen Prüfungen wiederholen.
 - [ ] Storybook-Veröffentlichung vorbereiten: Der [Workflow](./.github/workflows/storybook-build.yml) wird manuell gestartet; den tatsächlich erzeugten Image-Tag und den vorgesehenen Deployment-Ablauf prüfen.
 
-## 10. Veröffentlichung und Nachkontrolle
+## 11. Veröffentlichung und Nachkontrolle
 
 Erst nach ausdrücklicher Freigabe ausführen, nicht als Teil der Vorabprüfung.
 

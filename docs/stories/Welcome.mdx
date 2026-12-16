@@ -1,9 +1,12 @@
 import { Meta, Subheading, Title } from '@storybook/addon-docs/blocks';
+import { version } from '../../packages/core/package.json';
 
 <Meta title="Welcome" />
 
 <div className="welcome">
     <Title>Welcome to the Parlamentsdienste Design System</Title>
+
+    <p>Component library version: {version}</p>
 
     <p>The Swiss Parliamentary Services function as the administrative unit of the Federal Assembly and its bodies, providing support through modern IT systems and applications. To standardize and modernize the look and feel of web applications within the Swiss Parliamentary Services, a web component library was developed using StencilJS. In 2025, it was extended with framework-specific wrappers for Angular, React, and Vue to ensure seamless integration across different frontend ecosystems.</p>
 
