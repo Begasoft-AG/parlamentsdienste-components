@@ -7,26 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.0.5] - 2026-12-16
+
 ### Fixed
 
-- `pd-table` renders the `info` status icon.
-- `pd-table` keeps keyboard focus on the column's filter button after clearing or confirming a filter, or closing it with Escape.
-- Icon-only buttons have accessible names (modal, toast, alert, chip, search, combobox, datepicker, table, table-filter, list-item-expandable, panel-header, navbar, menu).
-- Expand/collapse buttons expose `aria-expanded`; `pd-table` exposes the sort state via `aria-sort`.
-- Status icons and `pd-alert` type icons have text alternatives.
-- `pd-table` action buttons can be activated with the keyboard.
-- `pd-table` filter header no longer nests buttons.
-- `pd-navbar` mobile menu toggle is a keyboard-accessible button.
-- `pd-combobox` toggle reacts to clicks on the whole button.
-- Lazy `pd-icon` components, including icons in `pd-combobox`, load after being removed and re-inserted before becoming visible (for example, with Vue keep-alive). Re-renders no longer reload SVGs, stale responses cannot overwrite newer icons, and failed network requests are retried on the next load.
-- `pd-icon` only renders responses with a single `<svg>` root, so HTML fallback pages are no longer inserted.
+- Lazy `pd-icon` (also in `pd-combobox`) now loads after being detached and re-attached while hidden, e.g. with Vue keep-alive.
+- `pd-icon` no longer reloads on re-render, ignores stale and non-SVG responses, retries failed requests and applies `rotate` correctly.
 - `pd-icon` exposes `iconTitle` and `iconDescription` to assistive technology.
+- Icon-only buttons have accessible names; expand/collapse buttons expose `aria-expanded`; status and alert icons have text alternatives.
+- `pd-table`: renders the `info` status icon, exposes `aria-sort`, supports keyboard activation of action buttons, no longer nests filter buttons and restores focus to the filter button after filter actions.
+- `pd-navbar` menu toggle is keyboard-accessible; the whole `pd-combobox` toggle button is clickable.
 
 ### Changed
 
-- `pd-panel` content wrapper no longer carries `aria-expanded`.
-- `pd-table` header rows use `role="row"` and header cells use `role="columnheader"`.
-- `pd-icon` without `iconTitle` or `aria-label` is decorative and hidden from assistive technology; `role="img"` is only set when it has an accessible name.
+- `pd-icon` icons without `iconTitle` or `aria-label` continue to render normally and are marked decorative for screen readers (`aria-hidden="true"`).
+- `pd-table` header uses `role="row"` and `role="columnheader"`; `pd-panel` content no longer carries `aria-expanded`.
 
 ## [4.0.4] - 2026-11-04
 
@@ -766,6 +761,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - pd-input now uses a different design for the readonly mode
 - pd-input label font decreased
 
+[4.0.5]: https://github.com/Begasoft-AG/parlamentsdienste-components/releases/tag/v4.0.5
 [4.0.4]: https://github.com/Begasoft-AG/parlamentsdienste-components/releases/tag/v4.0.4
 [4.0.3]: https://github.com/Begasoft-AG/parlamentsdienste-components/releases/tag/v4.0.3
 [4.0.2]: https://github.com/Begasoft-AG/parlamentsdienste-components/releases/tag/v4.0.2

@@ -288,7 +288,7 @@ importers:
   packages/angular:
     dependencies:
       '@parlamentsdienste/pdcomponents-core':
-        specifier: 4.0.4
+        specifier: 4.0.5
         version: link:../core
     devDependencies:
       '@angular/common':
@@ -383,7 +383,7 @@ importers:
   packages/react:
     dependencies:
       '@parlamentsdienste/pdcomponents-core':
-        specifier: 4.0.4
+        specifier: 4.0.5
         version: link:../core
       '@stencil/react-output-target':
         specifier: catalog:stencil4
@@ -417,7 +417,7 @@ importers:
   packages/vue:
     dependencies:
       '@parlamentsdienste/pdcomponents-core':
-        specifier: 4.0.4
+        specifier: 4.0.5
         version: link:../core
       '@stencil/vue-output-target':
         specifier: catalog:stencil4
@@ -4480,6 +4480,7 @@ packages:
   ng-packagr@22.0.1:
     resolution: {integrity: sha512-gL03L/OBNWz4nqTo8l5u6f3hySYzAVwx3aVZs6X7UGQv+cT+HUozr2XquAvvl/beray0AgCAfydGELDAJAFyKg==}
     engines: {node: ^22.22.3 || ^24.15.0 || >=26.0.0}
+    deprecated: This package is deprecated. Use the Angular CLI library builder (@angular/build:library) instead.
     hasBin: true
     peerDependencies:
       '@angular/compiler-cli': ^22.0.0 || ^22.1.0-next.0
