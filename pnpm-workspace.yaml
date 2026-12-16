@@ -19,9 +19,9 @@ catalogs:
         rxjs: ~7.8.0
         zone.js: ~0.15.0
     storybook9:
-        '@storybook/addon-docs': 10.5.0
-        '@storybook/html-vite': 10.5.0
-        storybook: 10.5.0
+        '@storybook/addon-docs': 10.6.10
+        '@storybook/html-vite': 10.6.10
+        storybook: 10.6.10
     stencil4:
         '@stencil/core': ^4.43.5
         '@stencil/react-output-target': ^1.6.1
