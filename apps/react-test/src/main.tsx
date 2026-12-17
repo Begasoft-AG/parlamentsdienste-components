@@ -4,7 +4,7 @@ import '@parlamentsdienste/pdcomponents-core/styles/typography.css';
 import * as ReactDOM from 'react-dom/client';
 import App from './app/app';
 
-setAssetPath('http://localhost:4200');
+setAssetPath(new URL(import.meta.env.BASE_URL, document.baseURI).href);
 
 const root = ReactDOM.createRoot(document.getElementById('root') as HTMLElement);
 

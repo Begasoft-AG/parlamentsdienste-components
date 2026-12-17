@@ -10,7 +10,7 @@ export const appConfig: ApplicationConfig = {
     providers: [
         provideBrowserGlobalErrorListeners(),
         provideAppInitializer(() => {
-            setAssetPath('http://localhost:4200');
+            setAssetPath(document.baseURI);
         }),
         provideZoneChangeDetection({ eventCoalescing: true }),
     ],

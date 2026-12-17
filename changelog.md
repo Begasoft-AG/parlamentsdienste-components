@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - React and Vue wrappers are built with Vite 8. Their type declarations moved from `dist/src/index.d.ts` to `dist/index.d.ts`; imports through the package entry point are unaffected.
 - Core component tests run on Playwright (`@stencil/playwright`) instead of Jest and Puppeteer.
 - Updated dependencies, including Angular 22.3, Storybook 10.6 and `vite-plugin-dts` 5; `pnpm audit` reports no known vulnerabilities.
+- Project setup docs and wrapper READMEs: `setAssetPath` now uses the app's base URL (`import.meta.env.BASE_URL` with Vite, `document.baseURI` with Angular) instead of a hard-coded `localhost` host, which caused CORS errors for icons outside the dev server.
 
 ## [4.0.4] - 2026-11-04
 

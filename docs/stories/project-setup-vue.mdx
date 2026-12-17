@@ -81,8 +81,9 @@ import '@parlamentsdienste/pdcomponents-core/styles/typography.css';
 
 <Subheading>Set the asset path</Subheading>
 <p>
-    Call <code>setAssetPath</code> in your main entry file, for example <code>main.ts</code>, to set the asset path for
-    the components:
+    Call <code>setAssetPath</code> once in your main entry file, for example <code>main.ts</code>, before mounting the
+    app. This is required, otherwise icons and animations cannot be loaded. With Vite, derive the path from the base URL
+    of your app:
 </p>
 
 <Source
@@ -90,7 +91,26 @@ import '@parlamentsdienste/pdcomponents-core/styles/typography.css';
     code={`
 import { setAssetPath } from '@parlamentsdienste/pdcomponents-core/components';
 
-setAssetPath('http://localhost:5173');
+setAssetPath(new URL(import.meta.env.BASE_URL, document.baseURI).href);
 createApp(App).mount('#app');
 `}
 />
+
+<ul>
+    <li>
+        The path must point to the folder that contains the copied <code>assets</code> folder and end with{' '}
+        <code>/</code>.
+    </li>
+    <li>
+        Do not hard-code a host such as <code>http://localhost:5173</code>. In a build or preview, the app runs under a
+        different origin and the browser blocks the icon requests (CORS).
+    </li>
+    <li>
+        To deploy under a sub path, set an absolute Vite <code>base</code>, for example <code>'/my-app/'</code>. A
+        relative base such as <code>'./'</code> resolves against the current route.
+    </li>
+    <li>
+        With server-side rendering (for example Nuxt), call <code>setAssetPath</code> in the browser only, for example
+        in a client-only plugin.
+    </li>
+</ul>

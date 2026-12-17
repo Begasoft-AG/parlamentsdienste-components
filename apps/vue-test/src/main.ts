@@ -5,7 +5,7 @@ import { createApp } from 'vue';
 import App from './app/App.vue';
 import './styles.css';
 
-setAssetPath('http://localhost:4200');
+setAssetPath(new URL(import.meta.env.BASE_URL, document.baseURI).href);
 
 const app = createApp(App);
 app.mount('#root');

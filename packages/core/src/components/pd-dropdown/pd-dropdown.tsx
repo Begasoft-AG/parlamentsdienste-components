@@ -21,7 +21,6 @@ import { DropdownItem, TextWrap } from '../../types';
 @Component({
     tag: 'pd-dropdown',
     styleUrl: 'pd-dropdown.scss',
-    assetsDirs: ['assets-dropdown'],
     shadow: true,
 })
 export class Dropdown implements ComponentInterface, ComponentWillLoad, ComponentDidLoad, ComponentDidUpdate {

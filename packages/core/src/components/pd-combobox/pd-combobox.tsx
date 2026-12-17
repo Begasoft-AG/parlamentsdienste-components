@@ -24,7 +24,6 @@ import * as S from './pd-combobox.store';
 @Component({
     tag: 'pd-combobox',
     styleUrl: 'pd-combobox.scss',
-    assetsDirs: ['assets-combobox'],
     shadow: true,
 })
 export class Combobox implements ComponentInterface, ComponentWillLoad, ComponentDidLoad, ComponentDidUpdate {

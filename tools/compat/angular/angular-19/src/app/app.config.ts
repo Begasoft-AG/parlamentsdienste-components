@@ -4,7 +4,7 @@ import { setAssetPath } from '@parlamentsdienste/pdcomponents-core/components';
 export const appConfig: ApplicationConfig = {
     providers: [
         provideAppInitializer(() => {
-            setAssetPath('http://localhost:4200');
+            setAssetPath(document.baseURI);
         }),
         provideZoneChangeDetection({ eventCoalescing: true }),
     ],

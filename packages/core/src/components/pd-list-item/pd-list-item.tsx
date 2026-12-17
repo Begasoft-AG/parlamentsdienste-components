@@ -9,7 +9,6 @@ import { statusIconTitles } from '../../utils';
     tag: 'pd-list-item',
     styleUrl: 'pd-list-item.scss',
     shadow: true,
-    assetsDirs: ['assets-list-item'],
 })
 export class ListItem implements ComponentInterface {
     /**

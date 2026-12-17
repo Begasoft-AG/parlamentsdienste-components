@@ -18,6 +18,10 @@ https://parlamentsdienste-components.prod.sw.begasoft.ch
 npm install @parlamentsdienste/pdcomponents-angular
 ```
 
+## Setup
+
+Add the core assets and base styles to `angular.json` and call `setAssetPath` as described in the [Angular Project Setup](https://parlamentsdienste-components.prod.sw.begasoft.ch/?path=/docs/docs-angular-angular-project-setup--docs). Without `setAssetPath`, icons and animations cannot be loaded.
+
 ## Requirements
 
 - Angular 19.x to 22.x

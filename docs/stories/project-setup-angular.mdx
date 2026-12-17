@@ -54,7 +54,9 @@ npm install @parlamentsdienste/pdcomponents-angular`}
 
 <Subheading>Set the asset path in your app initializer</Subheading>
 <p>
-    Call <code>setAssetPath</code> and set it to the base URL of your project:
+    Call <code>setAssetPath</code> and set it to the base URL of your app. This is required, otherwise icons and
+    animations cannot be loaded. <code>document.baseURI</code> follows the <code>&lt;base href&gt;</code> in{' '}
+    <code>index.html</code>, including <code>ng build --base-href</code>:
 </p>
 
 <Source
@@ -63,13 +65,26 @@ npm install @parlamentsdienste/pdcomponents-angular`}
 import { setAssetPath } from '@parlamentsdienste/pdcomponents-core/components';
 
 bootstrapApplication(AppComponent, {
-providers: [
-provideAppInitializer(() => {
-setAssetPath('http://localhost:4200');
-}),
-provideZoneChangeDetection({ eventCoalescing: true }),
-provideRouter(appRoutes),
-],
+    providers: [
+        provideAppInitializer(() => {
+            setAssetPath(document.baseURI);
+        }),
+        provideZoneChangeDetection({ eventCoalescing: true }),
+        provideRouter(appRoutes),
+    ],
 }).catch(err => console.error(err));
 `}
 />
+
+<ul>
+    <li>
+        Do not hard-code a host such as <code>http://localhost:4200</code>. In a build or under a different host, the
+        browser blocks the icon requests (CORS).
+    </li>
+    <li>
+        The <code>&lt;base href&gt;</code> must end with <code>/</code>.
+    </li>
+    <li>
+        With server-side rendering, call <code>setAssetPath</code> in the browser only.
+    </li>
+</ul>
