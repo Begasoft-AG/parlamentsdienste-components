@@ -18,6 +18,10 @@ https://parlamentsdienste-components.prod.sw.begasoft.ch
 npm install @parlamentsdienste/pdcomponents-react
 ```
 
+## Setup
+
+Serve the core assets, add the base styles and call `setAssetPath` as described in the [React Project Setup](https://parlamentsdienste-components.prod.sw.begasoft.ch/?path=/docs/docs-react-react-project-setup--docs). Without `setAssetPath`, icons and animations cannot be loaded.
+
 ## Requirements
 
 - React 18.x or 19.x

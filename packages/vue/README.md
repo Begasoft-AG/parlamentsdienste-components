@@ -18,6 +18,10 @@ https://parlamentsdienste-components.prod.sw.begasoft.ch
 npm install @parlamentsdienste/pdcomponents-vue
 ```
 
+## Setup
+
+Serve the core assets, add the base styles and call `setAssetPath` as described in the [Vue Project Setup](https://parlamentsdienste-components.prod.sw.begasoft.ch/?path=/docs/docs-vue-vue-project-setup--docs). Without `setAssetPath`, icons and animations cannot be loaded.
+
 ## Requirements
 
 - Vue 3.4.38 or higher (< 4.0.0)

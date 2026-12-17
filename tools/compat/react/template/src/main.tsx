@@ -5,7 +5,7 @@ import * as ReactDOM from 'react-dom/client';
 import App from './app/app';
 import './styles.css';
 
-setAssetPath(window.location.origin);
+setAssetPath(new URL(import.meta.env.BASE_URL, document.baseURI).href);
 
 const root = ReactDOM.createRoot(document.getElementById('root') as HTMLElement);
 

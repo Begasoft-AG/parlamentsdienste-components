@@ -5,6 +5,6 @@ import { createApp } from 'vue';
 import App from './App.vue';
 import './styles.css';
 
-setAssetPath(window.location.origin);
+setAssetPath(new URL(import.meta.env.BASE_URL, document.baseURI).href);
 
 createApp(App).mount('#app');

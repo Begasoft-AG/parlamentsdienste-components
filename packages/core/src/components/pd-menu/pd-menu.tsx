@@ -21,7 +21,6 @@ import { PdButtonSize, PdPlacement } from '../../types';
 @Component({
     tag: 'pd-menu',
     styleUrl: 'pd-menu.scss',
-    assetsDirs: ['assets-menu'],
     shadow: true,
 })
 export class Menu implements ComponentInterface, ComponentDidLoad, ComponentDidUpdate {
