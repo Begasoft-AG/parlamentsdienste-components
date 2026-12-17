@@ -30,6 +30,15 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Cache Playwright browsers
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+
+      - name: install playwright (chromium only)
+        run: pnpm --filter @parlamentsdienste/pdcomponents-core exec playwright install chromium
+
       - name: Build Angular output target
         run: pnpm run build:angular-output-target
 

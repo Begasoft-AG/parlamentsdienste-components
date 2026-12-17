@@ -48,8 +48,9 @@
     "scripts": {
         "build": "stencil build && node ./scripts/patch-components-index.mjs",
         "start": "stencil build --dev --watch --serve",
-        "test": "stencil test --spec --e2e",
-        "test.watch": "stencil test --spec --e2e --watchAll",
+        "test": "playwright test",
+        "test:ui": "playwright test --ui",
+        "test:headed": "playwright test --headed",
         "generate": "stencil generate"
     },
     "dependencies": {
@@ -64,15 +65,13 @@
     },
     "devDependencies": {
         "@parlamentsdienste/angular-output-target": "workspace:*",
+        "@playwright/test": "catalog:playwright",
         "@stencil/core": "catalog:stencil4",
+        "@stencil/playwright": "catalog:playwright",
         "@stencil/react-output-target": "catalog:stencil4",
         "@stencil/sass": "3.0.7",
         "@stencil/vue-output-target": "catalog:stencil4",
-        "@types/jest": "^29.5.14",
-        "@types/node": "catalog:toolchain",
-        "jest": "^29.7.0",
-        "jest-cli": "^29.7.0",
-        "puppeteer": "^24.3.0"
+        "@types/node": "catalog:toolchain"
     },
     "license": "AGPL-3.0-only"
 }

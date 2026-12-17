@@ -180,6 +180,10 @@ Das `test`-Script des Docs-Pakets ist nur ein Platzhalter und endet absichtlich 
 
 ## 8. Integrations- und Kompatibilitätstests
 
+### Core-Tests
+
+Die Komponenten werden ausschliesslich mit Playwright über [`@stencil/playwright`](https://github.com/stenciljs/playwright) getestet. Die Tests liegen als `*.e2e.ts` neben den Komponenten (`packages/core/src/components/*/test/`); [components.e2e.ts](../packages/core/src/components/components.e2e.ts) prüft zusätzlich, dass jede Komponente hydriert. Playwright startet dafür über [stencil.playwright.config.ts](../packages/core/stencil.playwright.config.ts) einen Stencil-Dev-Server auf Port `3333`, der nur das `www`-Target baut; `dist/`, `components/` und die generierten Wrapper bleiben dadurch unverändert. Lokal wird ein bereits laufender Server auf diesem Port wiederverwendet.
+
 ### Workspace-Testanwendungen
 
 Die Anwendungen unter `apps` testen die Wrapper direkt im Monorepo:
@@ -214,11 +218,11 @@ Die Compat-Skripte werden manuell ausgeführt. Keiner der aktuellen GitHub-Actio
 
 ## 9. CI und Deployment
 
-| Workflow              | Verhalten                                                           |
-| --------------------- | ------------------------------------------------------------------- |
-| `stencil-tests.yml`   | baut Angular Output Target und Core, danach Core-Tests              |
-| `wrapper-e2e.yml`     | führt `build:all` aus, installiert Chromium und testet alle Wrapper |
-| `storybook-build.yml` | baut und veröffentlicht das Storybook-Container-Image manuell       |
+| Workflow              | Verhalten                                                                                         |
+| --------------------- | ------------------------------------------------------------------------------------------------- |
+| `stencil-tests.yml`   | baut Angular Output Target und Core, installiert Chromium und führt die Core-Playwright-Tests aus |
+| `wrapper-e2e.yml`     | führt `build:all` aus, installiert Chromium und testet alle Wrapper                               |
+| `storybook-build.yml` | baut und veröffentlicht das Storybook-Container-Image manuell                                     |
 
 [docs/docker/Dockerfile.storybook](../docs/docker/Dockerfile.storybook) installiert die Workspace-Abhängigkeiten und baut explizit Angular Output Target, Core und Storybook. Das erzeugte `docs/storybook-static` wird anschließend in ein unprivilegiert laufendes Nginx-Image kopiert.
 

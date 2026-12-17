@@ -71,13 +71,13 @@ neu packen und die neuen Tarballs erneut prüfen.
 
 ## 5. Automatisierte Tests ausführen
 
-- [ ] Chromium für die Wrapper-E2E-Tests installieren, falls noch nicht vorhanden (bereits installiert):
+- [ ] Chromium für die Core- und Wrapper-Tests installieren, falls noch nicht vorhanden (bereits installiert):
 
     ```bash
     pnpm --filter angular-test exec playwright install chromium
     ```
 
-- [ ] Core-Tests und alle Wrapper-E2E-Tests erfolgreich ausgeführt (Core nach SIGSEGV eines Workers erneut mit einem Worker: 75 Suites, 106 Tests bestanden):
+- [ ] Core-Tests und alle Wrapper-E2E-Tests erfolgreich ausgeführt:
 
     ```bash
     pnpm run test:core

@@ -18,6 +18,8 @@
         "start:react": "pnpm --filter react-test run dev",
         "start:vue": "pnpm --filter vue-test run dev",
         "test:core": "pnpm --filter @parlamentsdienste/pdcomponents-core run test",
+        "test:core:ui": "pnpm --filter @parlamentsdienste/pdcomponents-core run test:ui",
+        "test:core:headed": "pnpm --filter @parlamentsdienste/pdcomponents-core run test:headed",
         "test:angular": "pnpm --filter angular-test run e2e",
         "test:react": "pnpm --filter react-test run e2e",
         "test:vue": "pnpm --filter vue-test run e2e",

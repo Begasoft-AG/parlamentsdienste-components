@@ -107,9 +107,6 @@ export const config: Config = {
             componentModels: vueComponentModels,
         }),
     ],
-    testing: {
-        browserHeadless: 'shell',
-    },
     plugins: [
         sass({
             injectGlobalPaths: [

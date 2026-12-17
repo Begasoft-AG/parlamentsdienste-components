@@ -23,7 +23,7 @@
         "@angular/build": "catalog:angular22",
         "@angular/cli": "catalog:angular22",
         "@angular/compiler-cli": "catalog:angular22",
-        "@playwright/test": "^1.64.1",
+        "@playwright/test": "catalog:playwright",
         "angular-eslint": "catalog:angular22",
         "typescript": "catalog:toolchain"
     }

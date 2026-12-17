@@ -1,6 +1,7 @@
 {
     "extends": "../../tsconfig.web.json",
     "compilerOptions": {
+        "lib": ["dom", "es2022", "ESNext.Disposable"],
         "allowUnreachableCode": false,
         "declaration": false,
         "noImplicitReturns": false,

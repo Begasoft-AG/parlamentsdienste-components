@@ -1,11 +1,12 @@
-import { newE2EPage } from '@stencil/core/testing';
+import { expect } from '@playwright/test';
+import { test } from '@stencil/playwright';
 
-describe('pd-list-item', () => {
-  it('renders', async () => {
-    const page = await newE2EPage();
-    await page.setContent('<pd-list-item></pd-list-item>');
+test.describe('pd-list-item', () => {
+    test('gives the status icon a text alternative', async ({ page }) => {
+        await page.setContent('<pd-list-item status="success"></pd-list-item>');
 
-    const element = await page.find('pd-list-item');
-    expect(element).toHaveClass('hydrated');
-  });
+        const icon = page.locator('pd-list-item pd-icon');
+        await expect(icon).toHaveAttribute('role', 'img');
+        await expect(icon).toHaveAttribute('aria-label', 'Status: Erfolgreich');
+    });
 });
