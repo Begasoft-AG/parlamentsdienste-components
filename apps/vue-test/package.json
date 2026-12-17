@@ -2,6 +2,7 @@
     "name": "vue-test",
     "version": "0.0.0",
     "private": true,
+    "type": "module",
     "dependencies": {
         "@parlamentsdienste/pdcomponents-core": "workspace:*",
         "@parlamentsdienste/pdcomponents-vue": "workspace:*",
@@ -11,8 +12,8 @@
         "@playwright/test": "catalog:playwright",
         "@vitejs/plugin-vue": "catalog:vue3",
         "typescript": "catalog:toolchain",
-        "vite": "catalog:vite7",
-        "vite-plugin-static-copy": "catalog:vite7"
+        "vite": "catalog:vite8",
+        "vite-plugin-static-copy": "catalog:vite8"
     },
     "scripts": {
         "dev": "vite dev",

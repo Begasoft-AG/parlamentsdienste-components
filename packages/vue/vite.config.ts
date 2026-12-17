@@ -4,13 +4,13 @@ import { defineConfig } from 'vite';
 import dts from 'vite-plugin-dts';
 
 export default defineConfig(() => ({
-    root: __dirname,
+    root: import.meta.dirname,
     cacheDir: '../../node_modules/.vite/packages/vue',
     plugins: [
         vue(),
         dts({
-            entryRoot: path.join(__dirname, 'src'),
-            tsconfigPath: path.join(__dirname, 'tsconfig.lib.json'),
+            entryRoot: path.join(import.meta.dirname, 'src'),
+            tsconfigPath: path.join(import.meta.dirname, 'tsconfig.lib.json'),
             pathsToAliases: false,
         }),
     ],
@@ -20,9 +20,6 @@ export default defineConfig(() => ({
         outDir: './dist',
         emptyOutDir: true,
         reportCompressedSize: true,
-        commonjsOptions: {
-            transformMixedEsModules: true,
-        },
         lib: {
             // Could also be a dictionary or array of multiple entry points.
             entry: 'src/index.ts',
@@ -32,7 +29,7 @@ export default defineConfig(() => ({
             // Don't forget to update your package.json as well.
             formats: ['es' as const],
         },
-        rollupOptions: {
+        rolldownOptions: {
             external: id => {
                 return ['@parlamentsdienste/pdcomponents-core', '@stencil/vue-output-target/runtime'].some(
                     pkg => id === pkg || id.startsWith(`${pkg}/`),

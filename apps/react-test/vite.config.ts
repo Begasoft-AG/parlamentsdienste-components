@@ -3,7 +3,7 @@ import { defineConfig } from 'vite';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
 
 export default defineConfig(() => ({
-    root: __dirname,
+    root: import.meta.dirname,
     cacheDir: '../../node_modules/.vite/apps/react-test',
     server: {
         port: 4200,
@@ -28,8 +28,5 @@ export default defineConfig(() => ({
         outDir: '../../dist/apps/react-test',
         emptyOutDir: true,
         reportCompressedSize: true,
-        commonjsOptions: {
-            transformMixedEsModules: true,
-        },
     },
 }));

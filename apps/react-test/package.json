@@ -2,6 +2,7 @@
     "name": "react-test",
     "version": "0.0.0",
     "private": true,
+    "type": "module",
     "dependencies": {
         "@parlamentsdienste/pdcomponents-core": "workspace:*",
         "@parlamentsdienste/pdcomponents-react": "workspace:*",
@@ -12,10 +13,10 @@
         "@playwright/test": "catalog:playwright",
         "@types/react": "catalog:react19",
         "@types/react-dom": "catalog:react19",
-        "@vitejs/plugin-react": "catalog:vite7",
+        "@vitejs/plugin-react": "catalog:vite8",
         "typescript": "catalog:toolchain",
-        "vite": "catalog:vite7",
-        "vite-plugin-static-copy": "catalog:vite7"
+        "vite": "catalog:vite8",
+        "vite-plugin-static-copy": "catalog:vite8"
     },
     "scripts": {
         "dev": "vite dev",

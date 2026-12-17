@@ -58,7 +58,7 @@ import("./**/*.entry.js*")
 
 Im `packages/core/components/` Output existieren fuer den Custom-Elements-Build aber keine passenden `*.entry.js` Dateien. Die direkt verwendeten Custom Elements und Chunks liegen dort als direkte Module wie `pd-button.js` und `p-*.js` Dateien. Deshalb meldet esbuild `empty-glob`.
 
-React- und Vue-Builds melden diese Warnung nicht, weil ihre Vite/Rollup-Build-Pfade diese dynamische Importstelle anders behandeln. Die Importstelle selbst stammt trotzdem aus dem Stencil-Core-Output und nicht aus unserem Angular-Wrapper-Code.
+React- und Vue-Builds melden diese Warnung nicht, weil ihre Vite/Rolldown-Build-Pfade diese dynamische Importstelle anders behandeln. Die Importstelle selbst stammt trotzdem aus dem Stencil-Core-Output und nicht aus unserem Angular-Wrapper-Code.
 
 ## Patch-Datei
 

@@ -4,7 +4,7 @@ import path from 'node:path';
 
 // For CI, you may want to set BASE_URL to the deployed application.
 const baseURL = process.env['BASE_URL'] || 'http://localhost:4200';
-const workspaceRoot = path.resolve(__dirname, '../..');
+const workspaceRoot = path.resolve(import.meta.dirname, '../..');
 const outputDir = path.join(os.tmpdir(), 'pdcomponents-playwright', 'vue-test');
 
 /**

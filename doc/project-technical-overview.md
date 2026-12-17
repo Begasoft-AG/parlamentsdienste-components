@@ -18,8 +18,8 @@ Die Komponentenimplementierungen liegen ausschließlich unter [packages/core/src
 | `libs/angular-output-target` | lokaler, angepasster Stencil Output Target        | TypeScript (`tsc`)              |
 | `packages/core`              | Web Components, Styles, Typen und Generatorquelle | Stencil 4                       |
 | `packages/angular`           | Angular-Wrapper                                   | ng-packagr / Angular 22         |
-| `packages/react`             | React-Wrapper                                     | Vite 7 / React 19               |
-| `packages/vue`               | Vue-Wrapper                                       | Vite 7 / Vue 3                  |
+| `packages/react`             | React-Wrapper                                     | Vite 8 / React 19               |
+| `packages/vue`               | Vue-Wrapper                                       | Vite 8 / Vue 3                  |
 | `docs`                       | Komponenten-Dokumentation                         | Storybook 10 mit HTML/Vite      |
 | `apps/*-test`                | Framework-Integration und Playwright-E2E          | Angular CLI oder Vite           |
 | `tools/compat`               | Tests gegen frisch erzeugte Consumer-Projekte     | Docker, npm/pnpm und Playwright |
@@ -155,7 +155,7 @@ Das Core-Paket exportiert:
 - CSS über `./styles/*.css`
 - Hilfsfunktionen über `./utils`
 
-React und Vue exportieren jeweils einen ESM-Einstieg aus `dist/index.js` und Deklarationen aus `dist/src/index.d.ts`. Angular wird als ng-packagr-Ausgabe paketiert. Alle Wrapper haben Core als reguläre Abhängigkeit; die Framework-Runtimes sind Peer Dependencies beziehungsweise werden beim Build externalisiert.
+React und Vue exportieren jeweils einen ESM-Einstieg aus `dist/index.js` und Deklarationen aus `dist/index.d.ts`. Angular wird als ng-packagr-Ausgabe paketiert. Alle Wrapper haben Core als reguläre Abhängigkeit; die Framework-Runtimes sind Peer Dependencies beziehungsweise werden beim Build externalisiert.
 
 Aktuelle Peer-Spannen:
 
@@ -263,4 +263,4 @@ Die Paketquellen unterscheiden sich:
 
 ## Kurzfazit
 
-Die Architektur bleibt Core-zentriert: Stencil ist die einzige Komponentenquelle und materialisiert Wrapper- sowie Dokumentationsquellen. Das Tooling ist inzwischen klarer geschichtet, verwendet pnpm-Kataloge, Storybook 10, Vite 7 und TypeScript 6 und sichert zentrale Build-Vorstufen in CI und Docker explizit ab. Neu hinzugekommen ist eine getrennte Docker-basierte Compat-Ebene, die gepackte Artefakte in realen Consumer-Projekten prüft. Die wichtigsten offenen Punkte sind weiterhin der nur konventionell beschriebene Buildgraph, doppelte Forms-Konfiguration und nicht automatisierte Compat-Tests.
+Die Architektur bleibt Core-zentriert: Stencil ist die einzige Komponentenquelle und materialisiert Wrapper- sowie Dokumentationsquellen. Das Tooling ist inzwischen klarer geschichtet, verwendet pnpm-Kataloge, Storybook 10, Vite 8 und TypeScript 6 und sichert zentrale Build-Vorstufen in CI und Docker explizit ab. Neu hinzugekommen ist eine getrennte Docker-basierte Compat-Ebene, die gepackte Artefakte in realen Consumer-Projekten prüft. Die wichtigsten offenen Punkte sind weiterhin der nur konventionell beschriebene Buildgraph, doppelte Forms-Konfiguration und nicht automatisierte Compat-Tests.
