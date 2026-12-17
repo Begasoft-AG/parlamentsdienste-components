@@ -1,6 +1,6 @@
 # Projektanalyse: parlamentsdienste-components
 
-Stand: August 2026
+Stand: Dezember 2026
 
 ## 1. Architektur
 
@@ -24,19 +24,17 @@ Die Komponentenimplementierungen liegen ausschließlich unter [packages/core/src
 | `apps/*-test`                | Framework-Integration und Playwright-E2E          | Angular CLI oder Vite           |
 | `tools/compat`               | Tests gegen frisch erzeugte Consumer-Projekte     | Docker, npm/pnpm und Playwright |
 
-Die zentralen Werkzeugversionen werden über Kataloge in [pnpm-workspace.yaml](../pnpm-workspace.yaml) verwaltet. Der Katalogname `storybook9` ist historisch; die darin hinterlegte und verwendete Version ist Storybook 10.5.0.
+Die zentralen Werkzeugversionen werden über Kataloge in [pnpm-workspace.yaml](../pnpm-workspace.yaml) verwaltet. Der Katalogname `storybook9` ist historisch; die darin hinterlegte und verwendete Version ist Storybook 10.6.10.
 
-### Transitive Sicherheitsupdates
+### Supply-Chain-Einstellungen
 
-Die Workspace-Konfiguration erzwingt für drei transitive Abhängigkeiten gepatchte Versionen innerhalb ihrer bestehenden Major-Versionen:
+[pnpm-workspace.yaml](../pnpm-workspace.yaml) härtet die Installation:
 
-| Paket             | Erzwungene Version | Grund                                                          |
-| ----------------- | ------------------ | -------------------------------------------------------------- |
-| `brace-expansion` | 5.0.9              | Behebt zwei Denial-of-Service-Schwachstellen                   |
-| `nanoid`          | 3.3.18             | Verhindert eine Endlosschleife bei benutzerdefinierter Größe 0 |
-| `postcss`         | 8.5.26             | Behebt das Lesen lokaler Source Maps über `sourceMappingURL`   |
+- `minimumReleaseAge: 4320` installiert nur Versionen, die mindestens drei Tage veröffentlicht sind.
+- `trustPolicy: no-downgrade` lehnt Versionen ab, deren Herkunftsnachweis schwächer ist als bei früheren Versionen desselben Pakets. `trustPolicyExclude` nennt nur bekannte Fehlalarme mit exakter Version.
+- `allowBuilds` erlaubt Install-Skripte nur für explizit gelistete Pakete.
 
-Die Pakete gelangen über Stencil-Output-Targets beziehungsweise den Vue-Compiler in den Produktions-Abhängigkeitsgraphen. Sie werden nicht direkt in den Wrappern deklariert und können deshalb nicht über deren `package.json` aktualisiert werden. Die `overrides` machen die Sicherheitsentscheidung reproduzierbar und sichtbar; bei Upstream-Updates müssen sie mit `pnpm audit --prod` überprüft und entfernt werden, sobald die sicheren Versionen regulär aufgelöst werden.
+Es gibt keine `overrides`. CVEs werden über reguläre Updates der direkten Abhängigkeiten behoben; `overrides` würden ohnehin nur im Workspace und nicht bei Nutzern wirken. Die Prüfung vor jedem Release beschreibt Kapitel 9 der [Release-Checkliste](../RELEASE-CHECKLIST.md).
 
 ## 2. Build- und Generierungsgraph
 
@@ -183,6 +181,12 @@ Das `test`-Script des Docs-Pakets ist nur ein Platzhalter und endet absichtlich 
 ### Core-Tests
 
 Die Komponenten werden ausschliesslich mit Playwright über [`@stencil/playwright`](https://github.com/stenciljs/playwright) getestet. Die Tests liegen als `*.e2e.ts` neben den Komponenten (`packages/core/src/components/*/test/`); [components.e2e.ts](../packages/core/src/components/components.e2e.ts) prüft zusätzlich, dass jede Komponente hydriert. Playwright startet dafür über [stencil.playwright.config.ts](../packages/core/stencil.playwright.config.ts) einen Stencil-Dev-Server auf Port `3333`, der nur das `www`-Target baut; `dist/`, `components/` und die generierten Wrapper bleiben dadurch unverändert. Lokal wird ein bereits laufender Server auf diesem Port wiederverwendet.
+
+```bash
+pnpm run test:core          # headless
+pnpm run test:core:ui       # Playwright UI-Modus mit Zeitleiste und DOM-Snapshots
+pnpm run test:core:headed   # sichtbarer Browser
+```
 
 ### Workspace-Testanwendungen
 

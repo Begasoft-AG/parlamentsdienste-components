@@ -10,7 +10,7 @@ This package provides React-specific bindings for [@parlamentsdienste/pdcomponen
 ## Documentation
 
 **Component Documentation (Storybook):**
-https:///parlamentsdienste-components.prod.sw.begasoft.ch
+https://parlamentsdienste-components.prod.sw.begasoft.ch
 
 ## Installation
 

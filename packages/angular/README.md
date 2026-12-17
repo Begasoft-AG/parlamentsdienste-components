@@ -10,7 +10,7 @@ This package provides Angular-specific bindings for [@parlamentsdienste/pdcompon
 ## Documentation
 
 **Component Documentation (Storybook):**
-https:///parlamentsdienste-components.prod.sw.begasoft.ch
+https://parlamentsdienste-components.prod.sw.begasoft.ch
 
 ## Installation
 
@@ -20,8 +20,8 @@ npm install @parlamentsdienste/pdcomponents-angular
 
 ## Requirements
 
-- Angular 19.x or 20.x
-- RxJS 7.x or 8.x
+- Angular 19.x to 22.x
+- RxJS 6.5.3+ or 7.4+
 
 ## Usage
 

@@ -43,10 +43,10 @@ nicht zutreffende Punkte mit Begründung markieren.
 ## 3. Komponenten, Wrapper und Dokumentation prüfen
 
 - [ ] Komponentenlogik liegt in [packages/core/src/components/](./packages/core/src/components/), nicht in generierten Wrappern.
-- [ ] Neue oder geänderte Properties, Events, Methoden und Typen werden in allen drei Frameworks korrekt angeboten; die Release-Änderungen betreffen keine öffentliche API.
-- [ ] Bei neuen oder geänderten Form Controls die Angular- und Vue-Mappings in [stencil.config.ts](./packages/core/stencil.config.ts) sowie Angulars `INPUTMAP` in [value-accessor.ts](./packages/angular/src/lib/angular/value-accessor.ts) abgleichen (nicht zutreffend: keine Form Controls geändert).
+- [ ] Neue oder geänderte Properties, Events, Methoden und Typen werden in allen drei Frameworks korrekt angeboten.
+- [ ] Bei neuen oder geänderten Form Controls die Angular- und Vue-Mappings in [stencil.config.ts](./packages/core/stencil.config.ts) sowie Angulars `INPUTMAP` in [value-accessor.ts](./packages/angular/src/lib/angular/value-accessor.ts) abgleichen.
 - [ ] Generierte React-/Vue-Wrapper und Angular-Proxys nicht von Hand ändern; sie werden beim Core-Build neu erzeugt.
-- [ ] Storybook-Beispiele und API-Dokumentation in [docs/stories/](./docs/stories/) aktualisieren; neue Komponenten, Events und CSS-Variablen berücksichtigen. (Veralteten `pd-combobox`-Event-Listener entfernt.)
+- [ ] Storybook-Beispiele und API-Dokumentation in [docs/stories/](./docs/stories/) aktualisieren; neue Komponenten, Events und CSS-Variablen berücksichtigen.
 - [ ] Unterstützte Frameworkversionen zwischen Peer-Dependencies, Setup-Anleitungen und [Kompatibilitätsmatrix](./docs/stories/compatibility.mdx) abgeglichen.
 - [ ] Lizenzangaben, Repository-URL und Publish-Metadaten der Produktpakete geprüft; Root, Test-Apps und interne Build-Werkzeuge werden nicht von `pack:all` erfasst.
 
@@ -61,7 +61,7 @@ nicht zutreffende Punkte mit Begründung markieren.
     ```
 
 - [ ] Build-Reihenfolge ist vollständig: lokaler Angular Output Target, Core, Angular, React, Vue, Storybook.
-- [ ] Alle Builds sind erfolgreich; Build-Warnungen geprüft (Lottie-`eval`, Stencil-`main`-Empfehlung und Vite-Chunk-Grösse; keine durch diese Release-Änderungen verursachte Warnung).
+- [ ] Alle Builds sind erfolgreich; Build-Warnungen geprüft (Lottie-`eval`, Stencil-`main`-Empfehlung und Vite-Chunk-Grösse sind bekannt); neue Warnungen prüfen und gegebenenfalls beheben.
 - [ ] Erwartete Ausgaben und generierte Wrapper sind vorhanden; keine generierten Änderungen gegenüber dem erfassten Git-Ausgangszustand.
 - [ ] Generierte Dateien nur dann in den Release-Commit aufnehmen, wenn sie im Repository versioniert werden.
 
@@ -71,7 +71,7 @@ neu packen und die neuen Tarballs erneut prüfen.
 
 ## 5. Automatisierte Tests ausführen
 
-- [ ] Chromium für die Core- und Wrapper-Tests installieren, falls noch nicht vorhanden (bereits installiert):
+- [ ] Chromium für die Core- und Wrapper-Tests installieren, falls noch nicht vorhanden:
 
     ```bash
     pnpm --filter angular-test exec playwright install chromium
@@ -87,8 +87,9 @@ neu packen und die neuen Tarballs erneut prüfen.
     ```
 
 - [ ] Wrapper-Tests nacheinander ausgeführt. Alle drei Playwright-Konfigurationen nutzen Port `4200` und können einen vorhandenen Server wiederverwenden; vor jedem Lauf sichergestellt, dass kein Server einer anderen Test-App läuft.
-- [ ] GitHub Actions für den endgültigen Release-Commit prüfen: [Stencil-Tests](./.github/workflows/stencil-tests.yml) und [Wrapper-E2E-Tests](./.github/workflows/wrapper-e2e.yml) sind erfolgreich. (Noch offen: Release-Commit ist lokal, `main` liegt drei Commits vor `origin/main`.)
-- [ ] Fehlgeschlagene oder übersprungene erforderliche Prüfungen nicht als bestanden behandeln; Remote-CI bleibt offen.
+- [ ] Vor `test:core` sichergestellt, dass auf Port `3333` kein älterer Stencil-Dev-Server läuft (`lsof -iTCP:3333 -sTCP:LISTEN`). Lokal wird ein vorhandener Server wiederverwendet und testet dann möglicherweise veralteten Code; mit `CI=1` startet Playwright immer einen eigenen Server und bricht bei belegtem Port ab.
+- [ ] GitHub Actions für den endgültigen Release-Commit prüfen: [Stencil-Tests](./.github/workflows/stencil-tests.yml) und [Wrapper-E2E-Tests](./.github/workflows/wrapper-e2e.yml) sind erfolgreich.
+- [ ] Fehlgeschlagene oder übersprungene erforderliche Prüfungen nicht als bestanden behandeln.
 
 ## 6. Framework-Kompatibilität bestätigen
 

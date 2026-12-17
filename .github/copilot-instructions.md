@@ -33,11 +33,11 @@ When adding a new form control component, update both files.
 
 ## Custom Angular Output Target (`libs/angular-output-target/`)
 
-This is a **local fork** of the upstream [`@stencil/angular-output-target`](https://github.com/stenciljs/output-targets/tree/main/packages/angular-output-target), not the npm package. It is published as `@parlamentsdienste/angular-output-target` and imported in `stencil.config.ts`.
+This is a **local fork** of the upstream [`@stencil/angular-output-target`](https://github.com/stenciljs/output-targets/tree/main/packages/angular-output-target), not the npm package. It is the private workspace package `@parlamentsdienste/angular-output-target` (never published), built before core and imported in `stencil.config.ts`.
 
 Key customisations over upstream:
 
 -   **`inlineProperties` option** ([`generate-angular-component.ts`](libs/angular-output-target/src/lib/generate-angular-component.ts)): when enabled, renders each Stencil `@Prop` as an empty Angular setter stub. This allows Angular Language Service to type-check and show JSDoc in HTML templates — the upstream version does not support this.
--   **Custom value-accessor generation**: templates in `resources/control-value-accessors/` are copied verbatim then patched with selectors/events from `angularValueAccessorConfigs` at build time. The resulting files land in `packages/angular/src/lib/angular/`.
+-   **Value-accessor generation is disabled** in [`output-angular.ts`](libs/angular-output-target/src/lib/output-angular.ts); the templates in `resources/control-value-accessors/` are unused. The Angular forms adapter [`value-accessor.ts`](packages/angular/src/lib/angular/value-accessor.ts) is maintained by hand (see `INPUTMAP` above).
 
 **Reference implementation**: this project follows the architecture of the [Baloise Design System](https://github.com/baloise/design-system) — look there for patterns on multi-framework Stencil monorepos, wrapper generation, and Storybook integration.

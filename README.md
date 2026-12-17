@@ -55,6 +55,8 @@ pnpm run test:react
 pnpm run test:vue
 ```
 
+Für die Core-Tests gibt es zusätzlich `pnpm run test:core:ui` (Playwright UI-Modus) und `pnpm run test:core:headed` (sichtbarer Browser).
+
 Unter [tools/compat](tools/compat/README.md) liegen zusätzliche Docker-basierte Kompatibilitätstests. Sie bauen frische Consumer-Projekte mit gepackten Release-Artefakten für Angular 17 bis 22 sowie für React und Vue. Diese Tests werden bewusst manuell ausgeführt und sind nicht Teil der GitHub-Actions-Workflows.
 
 ## Release erstellen

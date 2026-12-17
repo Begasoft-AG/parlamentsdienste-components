@@ -22,6 +22,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `pd-icon` icons without `iconTitle` or `aria-label` continue to render normally and are marked decorative for screen readers (`aria-hidden="true"`).
 - `pd-table` header uses `role="row"` and `role="columnheader"`; `pd-panel` content no longer carries `aria-expanded`.
+- React and Vue wrappers are built with Vite 8. Their type declarations moved from `dist/src/index.d.ts` to `dist/index.d.ts`; imports through the package entry point are unaffected.
+- Core component tests run on Playwright (`@stencil/playwright`) instead of Jest and Puppeteer.
+- Updated dependencies, including Angular 22.3, Storybook 10.6 and `vite-plugin-dts` 5; `pnpm audit` reports no known vulnerabilities.
 
 ## [4.0.4] - 2026-11-04
 
